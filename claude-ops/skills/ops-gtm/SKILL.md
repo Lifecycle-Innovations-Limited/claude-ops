@@ -153,6 +153,16 @@ See `references/catalog.md`.
    ```
 
 4. **Persist the plan** to `${CLAUDE_PLUGIN_DATA_DIR}/gtm/<project-slug>-$(date +%Y-%m-%d).md` (create the directory if missing). Never overwrite — if the file exists, append `-v2`, `-v3`.
+4b. **PMF gate before any launch handoff** — invoke
+    `Skill("ops-pmf", args="gate <project-slug>")`. The gate scores the demand
+    evidence for the project's next milestone (payer, first-euro date, counted
+    proof) and writes its verdict to the project's demand-evidence ledger.
+    - Verdict PASS → continue to the handoff prompt unchanged.
+    - Verdict EVIDENCE-PENDING → the handoff prompt's first option becomes
+      `[Run the evidence plan via /pmf prove]`; launch options stay available
+      but are labelled with the pending deadline.
+    - Verdict NO-REVENUE-PATH → do NOT offer launch. The handoff becomes the
+      evidence plan: `[Build the evidence plan, Park this project, Revisit on <date>]`.
 5. **Handoff prompt** — end with an `AskUserQuestion` (≤4 options per Rule 1):
    - `[Launch via /marketing]` — hand top executable items to `/marketing`
    - `[Save only]` — keep the plan file, take no action
@@ -249,6 +259,11 @@ Launch-day playbook: render hourly timeline for T-7d through T+14d, with concret
 ## brief — one-page positioning brief
 
 Fast path — does NOT spawn the four research agents. Just intake + a single call to write the brief. Fields: **ICP**, **Pain**, **Value prop**, **3 messaging pillars**, **Proof points**, **Anti-positioning (who it's NOT for)**. Save to `${CLAUDE_PLUGIN_DATA_DIR}/gtm/<project-slug>-brief-$(date +%Y-%m-%d).md`.
+
+**Proof points** must cite counted demand evidence from the project's
+demand-evidence ledger (`.planning/evidence/LEDGER.md`, maintained by
+`ops-pmf`). A proof point without a ledger entry is written as
+`[assumed — no evidence yet]`, never presented as proof.
 
 This is the cheapest entry point — recommend running `/gtm brief` before `/gtm plan` when the project's positioning isn't already written down.
 

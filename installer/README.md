@@ -93,7 +93,7 @@ version: 1
 source:
   type: git
   url: https://github.com/Lifecycle-Innovations-Limited/claude-ops.git
-  ref: v3.12.1
+  ref: v3.13.0
 
 agents:
   claude: { enabled: true }

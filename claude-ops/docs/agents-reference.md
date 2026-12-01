@@ -2,10 +2,10 @@
 
 # Agents Reference
 
-_All 21 agents that power claude-ops — scanners, fixers, C-suite analysts, and the daemon brain_
+_All 22 agents that power claude-ops — scanners, fixers, C-suite analysts, and the daemon brain_
 
-[![version](https://img.shields.io/badge/version-3.12.1-blue)](../CHANGELOG.md)
-[![agents](https://img.shields.io/badge/agents-21-8b5cf6)](.)
+[![version](https://img.shields.io/badge/version-3.13.0-blue)](../CHANGELOG.md)
+[![agents](https://img.shields.io/badge/agents-22-8b5cf6)](.)
 [![sonnet](https://img.shields.io/badge/model-sonnet--4--6-6366f1)](.)
 [![opus](https://img.shields.io/badge/model-opus--4--6-ef4444)](.)
 [![haiku](https://img.shields.io/badge/model-haiku--4--5-22c55e)](.)

@@ -4,7 +4,7 @@
 
 _Top-level map of every doc file in `claude-ops/docs/`._
 
-[![version](https://img.shields.io/badge/version-3.12.1-blue)](../CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-3.13.0-blue)](../CHANGELOG.md)
 
 </div>
 
@@ -32,8 +32,8 @@ _Top-level map of every doc file in `claude-ops/docs/`._
 
 | Doc                                                        | Subject                                                                                        |
 | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| [`agents-reference.md`](agents-reference.md)               | Catalog of all 21 agents (4 v2 specialists + 14 v1 scanners/fixers/C-suite).                   |
-| [`skills-reference.md`](skills-reference.md)               | Catalog of all 70 skills with usage examples.                                                  |
+| [`agents-reference.md`](agents-reference.md)               | Catalog of all 22 agents (4 v2 specialists + 14 v1 scanners/fixers/C-suite).                   |
+| [`skills-reference.md`](skills-reference.md)               | Catalog of all 71 skills with usage examples.                                                  |
 | [`daemon-guide.md`](daemon-guide.md)                       | The v1 ops-daemon (briefing pre-warm, whatsapp-bridge-sync, memory-extractor, etc).            |
 | [`docker.md`](docker.md)                                   | Running claude-ops in a container.                                                             |
 | [`marketplace-submissions.md`](marketplace-submissions.md) | Publishing your own plugin to the same marketplace.                                            |
