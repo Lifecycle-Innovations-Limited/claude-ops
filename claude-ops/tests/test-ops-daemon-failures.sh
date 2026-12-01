@@ -45,8 +45,8 @@ daemon_fn() { awk -v start="^$1\\\\(\\\\) \\\\{" '$0 ~ start {on=1} on {print} o
   run_cron_service job
   run_cron_service job
   check "failing job counts every failed run" test "${SERVICE_ERROR_COUNT[job]:-0}" = 2
-  check "last_error carries exit code and this run's output" \
-    test "${SERVICE_LAST_ERROR[job]:-}" = "exit 3: WA_COUNT: unbound variable"
+  check "last_error carries exit code and log name, not the output" \
+    test "${SERVICE_LAST_ERROR[job]:-}" = "exit 3 (output in job.log)"
   check "failing job records no success" test -z "${SERVICE_LAST_SUCCESS[job]:-}"
   check "failing job stays scheduled" test "${SERVICE_STATUS[job]}" = scheduled
 
@@ -58,7 +58,7 @@ daemon_fn() { awk -v start="^$1\\\\(\\\\) \\\\{" '$0 ~ start {on=1} on {print} o
   JOB="exit 7"
   run_cron_service silent
   check "failure without output is still reported" \
-    test "${SERVICE_LAST_ERROR[silent]:-}" = "exit 7: no output"
+    test "${SERVICE_LAST_ERROR[silent]:-}" = "exit 7 (output in silent.log)"
   exit "$fail"
 ) || fail=$((fail+1))
 
@@ -89,7 +89,7 @@ daemon_fn() { awk -v start="^$1\\\\(\\\\) \\\\{" '$0 ~ start {on=1} on {print} o
   trigger_smart_memory_extraction
   check "early run failure is counted once" test "${SERVICE_ERROR_COUNT[memory-extractor]:-0}" = 1
   check "early run failure keeps its message" \
-    test "${SERVICE_LAST_ERROR[memory-extractor]:-}" = "exit 4: no auth"
+    test "${SERVICE_LAST_ERROR[memory-extractor]:-}" = "exit 4 (output in memory-extractor.log)"
   check "early run sets last_run" test -n "${SERVICE_LAST_RUN[memory-extractor]:-}"
   exit "$fail"
 ) || fail=$((fail+1))

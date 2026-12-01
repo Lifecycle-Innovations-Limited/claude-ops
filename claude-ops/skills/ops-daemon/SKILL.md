@@ -79,7 +79,7 @@ A healthy daemon refreshes this file every 30s. An `mtime` older than 120s is a 
 - `latency_ms` — duration of the most recent run for warm/cron services, in milliseconds. 0 when no run has occurred yet.
 - `last_success` — ISO-8601 UTC of the last clean run (no errors). Empty until the first success.
 - `error_count` — cumulative error count since daemon start. Reset on daemon restart.
-- `last_error` — truncated (≤300 chars) message from the most recent failure. `null` when there have been no failures.
+- `last_error` — exit code of the most recent failed cron run and the name of the log that holds its output (job output is never copied into this file). `null` when there have been no failures.
 
 **Top-level fields (Phase 16 additions):**
 
