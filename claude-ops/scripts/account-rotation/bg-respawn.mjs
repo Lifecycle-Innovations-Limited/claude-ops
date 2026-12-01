@@ -13,8 +13,8 @@ import { normalizeClaudeModelArgs } from './model-args.mjs';
 //
 // Policy:
 //   idle / waiting  → respawn immediately (nothing in flight, zero disruption)
-//   busy            → defer (marker file); the daemon sweep retries until the
-//                     session goes idle, or force-respawns after
+//   busy or /loop   → defer (marker file); the daemon sweep retries until the
+//                     session is neither, or force-respawns after
 //                     BUSY_FORCE_AFTER_MS (better to lose one tool call than
 //                     wedge on an expired token for hours)
 //
@@ -22,9 +22,11 @@ import { normalizeClaudeModelArgs } from './model-args.mjs';
 
 import {
   closeSync,
+  fstatSync,
   fsyncSync,
   openSync,
   readFileSync,
+  readSync,
   readdirSync,
   renameSync,
   writeFileSync,
@@ -312,6 +314,51 @@ function findNewLiveSession(id, oldPid, expectedRoute) {
   }
 }
 
+// /loop sessions are idle BY DESIGN between iterations, and their loop timer
+// (CronCreate/ScheduleWakeup) can be lost on respawn, so the loop never fires
+// again (observed 2026-06-12: a 15m loop killed every ~10min by the
+// idle-respawn pass). Treat them like busy: defer, force-respawn only after
+// BUSY_FORCE_AFTER_MS.
+export function isLoopSession(id) {
+  let st;
+  try {
+    st = JSON.parse(readFileSync(join(homedir(), '.claude', 'jobs', String(id), 'state.json'), 'utf8'));
+  } catch {
+    return false;
+  }
+  if (/^\/loop\b/.test(st.detail || '')) return true;
+  // `detail` is the live narration line and gets overwritten — the durable
+  // signal is a /loop invocation (or autonomous-loop sentinel) in the
+  // transcript. Scan the tail only (loops re-arm near the end).
+  const transcript =
+    st.linkScanPath ||
+    (st.sessionId &&
+      join(
+        homedir(),
+        '.claude',
+        'projects',
+        String(st.cwd || st.originCwd || '').replace(/\//g, '-'),
+        `${st.sessionId}.jsonl`,
+      ));
+  if (!transcript) return false;
+  let fd;
+  try {
+    // Open first and size the open descriptor, so the file cannot change
+    // between a path check and its use.
+    fd = openSync(transcript, 'r');
+    const size = fstatSync(fd).size;
+    const TAIL = 1024 * 1024; // 1MB tail
+    const buf = Buffer.alloc(Math.min(TAIL, size));
+    readSync(fd, buf, 0, buf.length, Math.max(0, size - buf.length));
+    const tail = buf.toString('utf8');
+    return tail.includes('<<autonomous-loop') || tail.includes('<command-name>/loop</command-name>');
+  } catch {
+    return false;
+  } finally {
+    if (fd !== undefined) closeSync(fd);
+  }
+}
+
 /** Enumerate live daemon-hosted bg sessions from ~/.claude/sessions/*.json. */
 export function listLiveBgSessions() {
   const out = [];
@@ -589,7 +636,7 @@ export function respawnBgSessions(log = () => {}) {
       log(`[bg-respawn] ${s.id} respawned <10min ago — skipping`);
       continue;
     }
-    if (s.status === 'busy') {
+    if (s.status === 'busy' || isLoopSession(s.id)) {
       try {
         // 'wx' creates the marker in one step, so a second process cannot slip in
         // between a check and the write. EEXIST just means the marker is already
@@ -597,7 +644,8 @@ export function respawnBgSessions(log = () => {}) {
         writeFileSync(DEFERRED_MARKER(s.id), String(Date.now()), { flag: 'wx', mode: 0o600 });
       } catch {}
       deferred++;
-      log(`[bg-respawn] ${s.id} busy — deferred (daemon sweep will retry, force after 90min)`);
+      const why = s.status === 'busy' ? 'busy' : 'has an armed /loop';
+      log(`[bg-respawn] ${s.id} ${why} — deferred (daemon sweep will retry, force after 90min)`);
       continue;
     }
     // Graceful rotation-over: space respawns so the fleet doesn't all re-auth
@@ -641,10 +689,12 @@ export function sweepDeferredRespawns(log = () => {}) {
         return 0;
       }
     })();
-    if (s.status !== 'busy' || deferredAgo > BUSY_FORCE_AFTER_MS) {
-      if (s.status === 'busy') {
+    const protectedNow = s.status === 'busy' || isLoopSession(id);
+    if (!protectedNow || deferredAgo > BUSY_FORCE_AFTER_MS) {
+      if (protectedNow) {
+        const why = s.status === 'busy' ? 'busy' : 'looping';
         log(
-          `[bg-respawn] ${id} still busy after ${Math.round(deferredAgo / 60000)}min — force-respawning before token expiry`,
+          `[bg-respawn] ${id} still ${why} after ${Math.round(deferredAgo / 60000)}min — force-respawning before token expiry`,
         );
       }
       // Graceful rotation-over: space respawns so a deferred batch doesn't all
