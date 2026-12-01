@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Fixed
+- Daemon: a cron job that exits non-zero now raises `error_count` and sets `last_error` in `daemon-health.json`, and `/ops:daemon check` fails it. Successful runs set `last_success`. (#1085)
+- Daemon: self-upgrade on version drift no longer crashes on the undefined `LOG_FILE`. (#1085)
+- `inbox-digest` no longer aborts on hosts without a WhatsApp bridge. (#1085)
+
 ## [3.13.0] - 2026-12-01
 
 ### Added

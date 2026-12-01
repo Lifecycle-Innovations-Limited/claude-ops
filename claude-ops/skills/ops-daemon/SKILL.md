@@ -166,6 +166,7 @@ Run each check and track results as `pass` / `fail` / `warn`:
 12. **Cron services have future `next_run`** — `scheduled` services must have a `next_run` timestamp in the future.
 13. **whatsapp-bridge running** — if enabled, `lsof -i :8080 | grep LISTEN` returns a result. (Optional — mark warn not fail if missing.)
 14. **No zombie children** — no orphaned `ops-message-listener.sh` processes without a parent `ops-daemon.sh`.
+15. **Cron jobs succeeding** — fail each cron service whose `error_count` is above 0 and whose `last_success` is empty or older than `last_run` (its latest run failed). Show its `last_error`. Ignore a service with `status=running`: its run is still in progress.
 
 ### Fix playbook
 
