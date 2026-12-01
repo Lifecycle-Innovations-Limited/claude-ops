@@ -130,6 +130,9 @@ declare -A SERVICE_ERROR_COUNT    # service name → cumulative errors since dae
 declare -A SERVICE_LAST_ERROR     # service name → last error message (truncated)
 declare -A SERVICE_NOTIFIED_CRASH # service name → set to 1 after persistent-failure notify (deduped)
 declare -A SERVICE_HEALTHCHECK_CMD # service name → cached config `health_check` liveness probe
+MEM_RUN_PID=""         # early-triggered memory extraction awaiting its exit code
+MEM_RUN_STARTED=0
+MEM_RUN_OFFSET=0
 RESTART_COOLDOWN=1800  # Reset restart counter after 30 min of stability
 ACTION_NEEDED="null"
 
@@ -633,6 +636,27 @@ except: print('')
   rm -f "$tmp"
 }
 
+# ── Run results ──────────────────────────────────────────────────────────
+# Records one finished run in the health state.
+#   $1 = service, $2 = exit code, $3 = service log, $4 = log size before the run
+record_run_result() {
+  local name="$1" rc="$2" svc_log="$3" log_offset="$4"
+  if (( rc == 0 )); then
+    SERVICE_LAST_SUCCESS["$name"]=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+  else
+    # Only this run's output: the log also holds earlier runs.
+    local tail_msg
+    tail_msg=$(tail -c "+$((log_offset + 1))" "$svc_log" 2>/dev/null | python3 -c "
+import sys
+text = sys.stdin.buffer.read().decode('utf-8', 'ignore')
+print(' '.join(text.split())[-280:])
+" 2>/dev/null || true)
+    SERVICE_ERROR_COUNT["$name"]=$(( ${SERVICE_ERROR_COUNT[$name]:-0} + 1 ))
+    SERVICE_LAST_ERROR["$name"]="exit $rc: ${tail_msg:-no output}"
+    log "RUN: $name failed with exit $rc"
+  fi
+}
+
 # ── Cron service runner ───────────────────────────────────────────────────
 run_cron_service() {
   local name="$1"
@@ -661,20 +685,7 @@ run_cron_service() {
   local rc=0
   wait "$pid" 2>/dev/null || rc=$?
 
-  if (( rc == 0 )); then
-    SERVICE_LAST_SUCCESS["$name"]=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-  else
-    # Only this run's output: the log also holds earlier runs.
-    local tail_msg
-    tail_msg=$(tail -c "+$((log_offset + 1))" "$svc_log" 2>/dev/null | python3 -c "
-import sys
-text = sys.stdin.buffer.read().decode('utf-8', 'ignore')
-print(' '.join(text.split())[-280:])
-" 2>/dev/null || true)
-    SERVICE_ERROR_COUNT["$name"]=$(( ${SERVICE_ERROR_COUNT[$name]:-0} + 1 ))
-    SERVICE_LAST_ERROR["$name"]="exit $rc: ${tail_msg:-no output}"
-    log "CRON: $name failed with exit $rc"
-  fi
+  record_run_result "$name" "$rc" "$svc_log" "$log_offset"
 
   SERVICE_STATUS["$name"]="scheduled"
   local cron
@@ -843,6 +854,16 @@ if urgent:
 # whatever the timing. The PID check below is kept as a cheap early-out that
 # avoids spawning a process only for it to exit on the lock.
 trigger_smart_memory_extraction() {
+  # This path runs the extractor in the background, so its exit code is
+  # collected on a later pass. Must stay ahead of the throttles below.
+  if [[ -n "$MEM_RUN_PID" ]] && ! kill -0 "$MEM_RUN_PID" 2>/dev/null; then
+    local mem_rc=0
+    wait "$MEM_RUN_PID" 2>/dev/null || mem_rc=$?
+    SERVICE_LAST_RUN["memory-extractor"]=$MEM_RUN_STARTED
+    record_run_result memory-extractor "$mem_rc" "$LOG_DIR/memory-extractor.log" "$MEM_RUN_OFFSET"
+    MEM_RUN_PID=""
+  fi
+
   local MEMORY_TRIGGER="$DATA_DIR/cache/.memory_trigger_ts"
   # Prefer the desk wrapper when it is installed. It runs the same extractor,
   # but with OPS_DATA_DIR pointed at a staging root that holds no contact_*.md,
@@ -936,8 +957,12 @@ print(len(recent))
         if [[ $should_run -eq 1 ]]; then
           log "BRAIN: $new_count new messages since last extraction — triggering memory update"
           rotate_service_log "$LOG_DIR/memory-extractor.log"
+          MEM_RUN_STARTED=$(date +%s)
+          MEM_RUN_OFFSET=0
+          [[ -f "$LOG_DIR/memory-extractor.log" ]] && MEM_RUN_OFFSET=$(_file_size "$LOG_DIR/memory-extractor.log")
           bash "$MEM_SCRIPT" >> "$LOG_DIR/memory-extractor.log" 2>&1 &
-          echo $! > "$extractor_pid_file"
+          MEM_RUN_PID=$!
+          echo "$MEM_RUN_PID" > "$extractor_pid_file"
         fi
       fi
     fi

@@ -26,6 +26,7 @@ daemon_fn() { awk -v start="^$1\\\\(\\\\) \\\\{" '$0 ~ start {on=1} on {print} o
 # ── Cron exit codes reach the health state ────────────────────────────────
 (
   eval "$(daemon_fn run_cron_service)"
+  eval "$(daemon_fn record_run_result)"
   eval "$(daemon_fn _file_size)"
   declare -A SERVICE_STATUS SERVICE_LAST_RUN SERVICE_NEXT_RUN
   declare -A SERVICE_LAST_SUCCESS SERVICE_ERROR_COUNT SERVICE_LAST_ERROR
@@ -58,6 +59,38 @@ daemon_fn() { awk -v start="^$1\\\\(\\\\) \\\\{" '$0 ~ start {on=1} on {print} o
   run_cron_service silent
   check "failure without output is still reported" \
     test "${SERVICE_LAST_ERROR[silent]:-}" = "exit 7: no output"
+  exit "$fail"
+) || fail=$((fail+1))
+
+# ── Early-triggered memory extraction records its exit code ───────────────
+(
+  eval "$(daemon_fn trigger_smart_memory_extraction)"
+  eval "$(daemon_fn record_run_result)"
+  eval "$(daemon_fn _file_size)"
+  declare -A SERVICE_LAST_RUN SERVICE_LAST_SUCCESS SERVICE_ERROR_COUNT SERVICE_LAST_ERROR
+  DATA_DIR="$TMP/mem" LOG_DIR="$TMP/mem/logs"
+  MEM_RUN_PID="" MEM_RUN_STARTED=0 MEM_RUN_OFFSET=0
+  log() { :; }
+  rotate_service_log() { :; }
+  pass=0; fail=0
+  mkdir -p "$DATA_DIR/memories" "$DATA_DIR/cache" "$DATA_DIR/bin" "$LOG_DIR"
+  echo '{"last_run":"2020-01-01T00:00:00Z"}' > "$DATA_DIR/memories/.health"
+  chat='{"LastMessageTS":"2021-01-01T00:00:00Z"}'
+  echo "{\"data\":[$chat,$chat,$chat,$chat]}" > "$DATA_DIR/cache/wacli_chats.json"
+  printf '#!/usr/bin/env bash\necho "no auth"\nexit 4\n' > "$DATA_DIR/bin/ops-memory-to-desk.sh"
+  chmod +x "$DATA_DIR/bin/ops-memory-to-desk.sh"
+
+  trigger_smart_memory_extraction
+  started="$MEM_RUN_PID"
+  check "new messages start an extraction" test -n "$started"
+  for _ in $(seq 50); do kill -0 "$started" 2>/dev/null || break; sleep 0.1; done
+  # Inside the 10-minute throttle: the result must still be collected.
+  trigger_smart_memory_extraction
+  trigger_smart_memory_extraction
+  check "early run failure is counted once" test "${SERVICE_ERROR_COUNT[memory-extractor]:-0}" = 1
+  check "early run failure keeps its message" \
+    test "${SERVICE_LAST_ERROR[memory-extractor]:-}" = "exit 4: no auth"
+  check "early run sets last_run" test -n "${SERVICE_LAST_RUN[memory-extractor]:-}"
   exit "$fail"
 ) || fail=$((fail+1))
 
