@@ -222,3 +222,16 @@ Before recommending deletion, shutdown, or removal of ANY infrastructure:
 3. **Flag all destructive recommendations** with `⚠️ REQUIRES CONFIRMATION` — the orchestrator will present these to the user individually via AskUserQuestion before execution
 4. **git filter-repo** — always note that this rewrites ALL history, breaks open PRs/forks, and may not be worth the tradeoff. Suggest credential rotation + .gitignore as the safer default
 5. **Never recommend deleting RDS instances** for active projects — suggest disabling Multi-AZ or stopping (with restart management) instead
+
+## Profit steering — ops-rules Rule 18
+
+Standing rule for every ops agent (full text and data sources:
+`skills/ops-rules/SKILL.md`, Rule 18). Gates such as Rule 11 still win.
+
+- Prefer work that raises revenue or cuts cost over cosmetic work.
+- Read revenue, cost, and margin from the plugin's own sources
+  (`scripts/finops-bridge.sh`, Stripe/RevenueCat, `scripts/aws-usage-cost.sh`,
+  ad-spend + marketing KPIs) before claiming an outcome; unread is "not checked".
+- Name the money effect of every change you propose: which line, direction,
+  rough size, and where it will be checked.
+- Report activity as activity. Only moved revenue, cost, or margin is progress.

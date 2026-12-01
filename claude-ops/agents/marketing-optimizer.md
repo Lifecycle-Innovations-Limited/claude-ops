@@ -131,3 +131,16 @@ Thresholds: ≥70 = Healthy, 40-69 = Warning, < 40 = Critical.
 - All budget numbers must be specific (not "increase by ~20%", but "increase by $15/day")
 - If data is missing for a platform, say so explicitly and compute with available data only
 - Recommendations must be ranked by expected revenue impact (highest first)
+
+## Profit steering — ops-rules Rule 18
+
+Standing rule for every ops agent (full text and data sources:
+`skills/ops-rules/SKILL.md`, Rule 18). Gates such as Rule 11 still win.
+
+- Prefer work that raises revenue or cuts cost over cosmetic work.
+- Read revenue, cost, and margin from the plugin's own sources
+  (`scripts/finops-bridge.sh`, Stripe/RevenueCat, `scripts/aws-usage-cost.sh`,
+  ad-spend + marketing KPIs) before claiming an outcome; unread is "not checked".
+- Name the money effect of every change you propose: which line, direction,
+  rough size, and where it will be checked.
+- Report activity as activity. Only moved revenue, cost, or margin is progress.
