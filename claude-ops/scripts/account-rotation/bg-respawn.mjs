@@ -22,6 +22,7 @@ import { normalizeClaudeModelArgs } from './model-args.mjs';
 
 import {
   closeSync,
+  fstatSync,
   fsyncSync,
   openSync,
   readFileSync,
@@ -339,18 +340,22 @@ export function isLoopSession(id) {
         String(st.cwd || st.originCwd || '').replace(/\//g, '-'),
         `${st.sessionId}.jsonl`,
       ));
-  if (!transcript || !existsSync(transcript)) return false;
+  if (!transcript) return false;
+  let fd;
   try {
-    const size = statSync(transcript).size;
+    // Open first and size the open descriptor, so the file cannot change
+    // between a path check and its use.
+    fd = openSync(transcript, 'r');
+    const size = fstatSync(fd).size;
     const TAIL = 1024 * 1024; // 1MB tail
-    const fd = openSync(transcript, 'r');
     const buf = Buffer.alloc(Math.min(TAIL, size));
     readSync(fd, buf, 0, buf.length, Math.max(0, size - buf.length));
-    closeSync(fd);
     const tail = buf.toString('utf8');
     return tail.includes('<<autonomous-loop') || tail.includes('<command-name>/loop</command-name>');
   } catch {
     return false;
+  } finally {
+    if (fd !== undefined) closeSync(fd);
   }
 }
 
