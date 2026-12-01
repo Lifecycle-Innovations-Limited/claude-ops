@@ -6,6 +6,7 @@
 - Daemon: a cron job that exits non-zero now raises `error_count` and sets `last_error` in `daemon-health.json`, and `/ops:daemon check` fails it. Successful runs set `last_success`. (#1085)
 - Daemon: self-upgrade on version drift no longer crashes on the undefined `LOG_FILE`. (#1085)
 - `inbox-digest` no longer aborts on hosts without a WhatsApp bridge. (#1085)
+- Account rotation: `daemon.mjs` loads again. #698 had deleted `isLoopSession` from `bg-respawn.mjs`. It is restored, along with the deferral of `/loop` sessions after rotation and in the deferred sweep: they respawn once no longer looping, or after 90 minutes. A host with this service installed starts rotating once updated. (#982)
 
 ## [3.13.0] - 2026-12-01
 
