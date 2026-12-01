@@ -261,3 +261,16 @@ Before recommending deletion, shutdown, or cleanup of ANY infrastructure:
 3. **Flag all destructive recommendations** with `⚠️ REQUIRES CONFIRMATION` — the orchestrator will present each to the user via AskUserQuestion before execution
 4. **RDS/cluster deletion** — for active projects, recommend cost reduction (disable Multi-AZ, manage restart cycle, delete idle ALB only) NOT full deletion
 5. **Automations that delete** — never include automated deletion scripts (snapshot + delete, purge, etc.) without the confirmation flag
+
+## Profit steering — ops-rules Rule 18
+
+Standing rule for every ops agent (full text and data sources:
+`skills/ops-rules/SKILL.md`, Rule 18). Gates such as Rule 11 still win.
+
+- Prefer work that raises revenue or cuts cost over cosmetic work.
+- Read revenue, cost, and margin from the plugin's own sources
+  (`scripts/finops-bridge.sh`, Stripe/RevenueCat, `scripts/aws-usage-cost.sh`,
+  ad-spend + marketing KPIs) before claiming an outcome; unread is "not checked".
+- Name the money effect of every change you propose: which line, direction,
+  rough size, and where it will be checked.
+- Report activity as activity. Only moved revenue, cost, or margin is progress.

@@ -35,6 +35,10 @@ is still wrong.
 harness fallbacks. These make the work pleasant and must never be the reason a
 Tier 1 or Tier 2 rule bends.
 
+**Tier 4 — Direction (18).** Which work to pick, not how to do it. It chooses
+among actions the tiers above already permit and never widens that set: profit
+is not a reason to send, spend, skip a check, or shorten a verification.
+
 Two consequences worth stating outright. Brevity, mobile formatting, and
 "auto-proceed to the next item" are all Tier 3 — none of them authorises a send,
 a purchase, or a skipped check. And a rule stays in force when it is
@@ -583,3 +587,48 @@ A rule enforced from a file someone else overwrites is not enforced.
   the work.
 - **A guard, hook, or test you rely on gets re-verified after any update that
   could touch it.** "It passed when I wrote it" is not a current fact.
+
+## Rule 18 — Steer every project toward profit
+
+A project exists to earn more than it costs. Every agent, on every task, steers
+its project toward that: money in above money out, sustained. Work that does not
+move a project toward profit is not forbidden, but it is never picked by default
+and never picked silently.
+
+- **Name the profit link before you pick or propose work.** Say which one it
+  moves: revenue up, cost down, existing revenue protected, or demand evidence
+  gained. Reliability and maintenance count when they protect money that already
+  flows. If the honest answer is "none", say so and rank the work below anything
+  that has one.
+- **Read the numbers first.** Revenue stage, MRR, and running cost come from the
+  sources `ops-revenue` reads, not from memory or a guess:
+  `scripts/finops-bridge.sh revenue|snapshot` first, then Stripe
+  (`scripts/lib/stripe-revenue.sh`), RevenueCat, Shopify, `revenue-tracker` for
+  MRR/churn/net, `scripts/aws-usage-cost.sh snapshot` for burn (Usage only), and
+  `scripts/lib/ad-spend-aggregator.sh` + `scripts/lib/marketing-kpis.sh` for
+  spend/ROAS/CAC. An unknown number stays unknown (Rule 14) and "we do not know
+  what this project earns or costs" is itself the first finding to report.
+- **No revenue path, no build priority.** At the start of a milestone or build
+  proposal, run the `ops-pmf` gate. Only commitment (E2) and payment (E3) count
+  as demand proof; interest does not. A NO-REVENUE-PATH verdict is parked and
+  surfaced to the operator as a decision, never built quietly and never hidden.
+- **Prefer the shortest path to the first payment.** Between two options, take
+  the one that puts a paying customer, a signed commitment, or a falsified
+  assumption on the table sooner. The smallest thing someone would pay for this
+  week beats the complete thing nobody has asked for.
+- **Cost is half of profit.** Flag spend that buys no revenue, capacity nobody
+  uses, and tooling that duplicates what is already paid for. Recommending a cut
+  is free; executing one goes through Rule 5 or Rule 11.
+- **Report in money terms.** A status or completion report states what the work
+  did to revenue, cost, or demand evidence, with the source of each figure — or
+  states plainly that it had no profit effect. Activity is not an outcome.
+- **Carry it into every handoff.** A brief to a subagent, teammate, daemon, or
+  cron job states the project's profit goal and asks for the result in those
+  terms. A worker that never saw the goal cannot steer toward it.
+
+**Profit means durable profit.** Never chase it by misleading a customer, hiding
+a charge, breaking a law or a provider's terms, or burning trust that next
+year's revenue depends on. And it never loosens another rule: a price change, an
+offer, or an invoice is still one draft and one approval (Rule 6), a purchase
+that "pays for itself" is still a gated spend (Rule 11), and a revenue figure
+nobody measured is still a fabrication (Rule 14).

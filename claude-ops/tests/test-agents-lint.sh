@@ -10,6 +10,8 @@
 #   6. Balanced code fences
 #   7. disallowedTools (when present) does not overlap with tools/allowed-tools
 #   8. description does not exceed 300 chars (truncation risk in Claude UI)
+#   9. Ends with the shared "Profit steering — ops-rules Rule 18" section, identical
+#      in every agent (agents do not load ops-rules, so this copy is how they get it)
 set -euo pipefail
 
 PLUGIN_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -34,6 +36,10 @@ fi
 
 echo "Found ${#agent_files[@]} agent definition(s)"
 echo ""
+
+RULE18_HEADING='## Profit steering — ops-rules Rule 18'
+rule18_section() { awk -v h="$RULE18_HEADING" '$0==h{f=1} f' "$1"; }
+rule18_ref=$(rule18_section "${agent_files[0]}")
 
 for agent_file in "${agent_files[@]}"; do
   rel="${agent_file#$PLUGIN_ROOT/}"
@@ -153,8 +159,24 @@ for agent_file in "${agent_files[@]}"; do
     ok "tools/disallowedTools overlap check skipped (one or both not declared)"
   fi
 
+  # --- 9. Rule 18 profit-steering section present and identical across agents ---
+  section=$(rule18_section "$agent_file")
+  if [[ -z "$section" ]]; then
+    err "missing '$RULE18_HEADING' section"
+  elif [[ "$section" != "$rule18_ref" ]]; then
+    err "'$RULE18_HEADING' section differs from ${agent_files[0]#$PLUGIN_ROOT/} — edit all copies together"
+  else
+    ok "has the shared Rule 18 profit-steering section"
+  fi
+
   echo ""
 done
+
+if grep -q '^## Rule 18 — ' "$PLUGIN_ROOT/skills/ops-rules/SKILL.md"; then
+  ok "ops-rules defines Rule 18 (the agent sections point to it)"
+else
+  err "skills/ops-rules/SKILL.md has no '## Rule 18' — agent sections point to a missing rule"
+fi
 
 echo "---"
 echo "Results: $pass passed, $fail failed"

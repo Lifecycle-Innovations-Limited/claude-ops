@@ -7,6 +7,14 @@
 - Daemon: self-upgrade on version drift no longer crashes on the undefined `LOG_FILE`. (#1085)
 - `inbox-digest` no longer aborts on hosts without a WhatsApp bridge. (#1085)
 
+### Added
+- `ops-rules` Rule 18 — "Steer every project toward profit". A standing rule for every ops skill: name the profit link (revenue up, cost down, revenue protected, or demand evidence gained) before picking or proposing work, read revenue and cost from the `ops-revenue` sources, run the `ops-pmf` gate at milestone start, prefer the shortest path to the first payment, and report outcomes in money terms. Placed in a new precedence tier, "Direction", below gates, truth and form: it selects among permitted work and never loosens the send, spend or no-fabrication rules.
+- `SubagentStart` hook: every subagent, including the agents in `agents/` (which do not load `ops-rules`), now starts with the same one-paragraph rules pointer the main session gets, including the Rule 18 profit line. `hooks/ops-rules-context.sh` takes the event name as its first argument and defaults to `SessionStart`.
+- Every agent file in `agents/` ends with the same short Rule 18 section; `tests/test-agents-lint.sh` fails when one is missing or differs.
+
+### Changed
+- Plugin-root `CLAUDE.md` pointer now reads "Rules 0–18" (it still said 0–10).
+
 ## [3.13.0] - 2026-12-01
 
 ### Added
