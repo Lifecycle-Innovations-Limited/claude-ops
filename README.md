@@ -4,11 +4,11 @@
 
 **Business Operating System for Claude Code**
 
-![Version](https://img.shields.io/badge/version-3.12.1-blue)
+![Version](https://img.shields.io/badge/version-3.13.0-blue)
 ![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 ![Claude Code Plugin](https://img.shields.io/badge/Claude%20Code-Plugin-blueviolet.svg)
-![Skills](https://img.shields.io/badge/skills-70-success)
-![Agents](https://img.shields.io/badge/agents-21-informational)
+![Skills](https://img.shields.io/badge/skills-71-success)
+![Agents](https://img.shields.io/badge/agents-22-informational)
 ![Integrations](https://img.shields.io/badge/integrations-22-orange)
 ![Auto-fix](https://img.shields.io/badge/v2-auto--fix%20subsystem-ef4444)
 ![Safety](https://img.shields.io/badge/v2-safety%20hooks-22c55e)
@@ -144,7 +144,7 @@ claude --plugin-dir ./claude-ops/claude-ops
 
 ## Commands
 
-All 70 skills, grouped by category:
+All 71 skills, grouped by category:
 
 | 🧭 Navigation                    | 📊 Daily Ops                           |
 | -------------------------------- | -------------------------------------- |
@@ -162,6 +162,7 @@ All 70 skills, grouped by category:
 | `/ops:linear` — sprint board                                      | `/ops:ecom` — Shopify operations                                 |
 | `/ops:triage` — cross-platform issues                             | `/ops:marketing` — Klaviyo/Meta/GA4/GSC                          |
 | `/ops:fires` — incidents + **all AWS**                            | `/ops:gtm` — **cross-channel GTM planner**                       |
+| `/ops:pmf` — **demand-evidence gate (PMF)**                        |
 | `/ops:deploy` — ECS/Vercel/Actions                                | `/ops:voice` — **native + Twilio + Bland + Zoom + smart `join`** |
 | `/ops:monitor` — Datadog/New Relic/OTEL                           | `/ops:package` — carrier-agnostic shipping                       |
 | `/ops:competitors` — **self-discovering competitor intel** (v2.3) |                                                                  |

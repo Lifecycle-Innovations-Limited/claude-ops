@@ -155,6 +155,10 @@
       "summary": "This skill should be used when the user asks to \"ship a parcel\", \"print a label\", or \"/ops:ops-package\". Ship parcels via any configured carrier — MyParcel, Sendcloud, DHL Parcel NL, PostNL, DPD, UPS, FedEx. Auto-selects the first carrier whose credentials are configured, or pass --carrier <name> to override. Verbs: ship, label, track, list, carriers."
     },
     {
+      "name": "ops-pmf",
+      "summary": "This skill should be used when the user asks to \"validate demand\", \"PMF check\", \"will this make money\", \"prove people want this\", \"MVP scope\", or before any build milestone starts on a project without demand evidence…"
+    },
+    {
       "name": "ops-pocket",
       "summary": "This skill should be used when the user asks to \"pocket memos\", \"voice memo pipeline\", or \"/ops:ops-pocket\". Pocket voice-memo pipeline command center. Surfaces the watcher → triage → executor → notifier → bridges chain that turns Pocket-recorded voice memos into running Claude tasks, with WhatsApp + email notifications. Routes — status, setup, tasks, test, logs, restart, whatsapp on|off, email on|off."
     },
@@ -335,6 +339,10 @@
     {
       "name": "ops:unifi-agent",
       "summary": "UniFi probe agent. Queries Site Manager (cloud), Network Integration, and Protect Integration APIs for hosts, devices, clients, ISP/WAN metrics, and cameras. Returns structured JSON. Used by ops-unifi skill for parallel surface scans."
+    },
+    {
+      "name": "pmf-scout",
+      "summary": "Demand-evidence scout — gathers PMF signals for a project and drafts ledger updates for ops-pmf"
     },
     {
       "name": "project-scanner",
