@@ -1808,6 +1808,13 @@ _ensure_all_services_systemd() {
 
   # wacli-keepalive intentionally omitted — decommissioned (see install_daemon_systemd).
 
+  # Containers and SSH sessions without lingering have systemctl but no user
+  # manager. Every --user call fails there, which under `set -e` killed the daemon.
+  if ! systemctl --user show-environment &>/dev/null; then
+    log "ENSURE: no systemd user manager reachable — skipping timer check"
+    return 0
+  fi
+
   # Check timer
   if ! systemctl --user is-active claude-ops.timer &>/dev/null; then
     log "ENSURE: claude-ops.timer not active — restarting"
