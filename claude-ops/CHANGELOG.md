@@ -16,6 +16,9 @@
 ### Changed
 - Plugin-root `CLAUDE.md` pointer now reads "Rules 0–18" (it still said 0–10).
 
+- Account rotation: restored the default-off post-respawn continuation turn (`CLAUDE_ROTATION_INJECT_CONTINUATION=1`) that #698 deleted, and run its test.
+- Account rotation: `daemon.mjs` loads again. #698 had deleted `isLoopSession` from `bg-respawn.mjs`. It is restored, along with the deferral of `/loop` sessions after rotation and in the deferred sweep: they respawn once no longer looping, or after 90 minutes. A host with this service installed starts rotating once updated. (#982)
+
 ## [3.13.0] - 2026-12-01
 
 ### Added
