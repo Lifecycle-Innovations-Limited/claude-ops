@@ -15,6 +15,7 @@
 
 ### Changed
 - Plugin-root `CLAUDE.md` pointer now reads "Rules 0–18" (it still said 0–10).
+- Daemon: on Linux hosts without a reachable systemd user manager (containers, SSH without lingering), `ops-daemon.sh` no longer exits at startup.
 
 ## [3.13.0] - 2026-12-01
 
