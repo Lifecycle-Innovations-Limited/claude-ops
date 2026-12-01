@@ -653,9 +653,28 @@ run_cron_service() {
   # Use `bash -c` so cmd can contain inline env vars + multi-word args
   # (e.g. "/usr/bin/env FOO=bar /usr/bin/python3 script.py"). Plain
   # `bash "$cmd"` treats the whole string as a single file path.
-  bash -c "$cmd" >> "$LOG_DIR/${name}.log" 2>&1 &
+  local svc_log="$LOG_DIR/${name}.log"
+  local log_offset=0
+  [[ -f "$svc_log" ]] && log_offset=$(_file_size "$svc_log")
+  bash -c "$cmd" >> "$svc_log" 2>&1 &
   local pid=$!
-  wait "$pid" 2>/dev/null || true
+  local rc=0
+  wait "$pid" 2>/dev/null || rc=$?
+
+  if (( rc == 0 )); then
+    SERVICE_LAST_SUCCESS["$name"]=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+  else
+    # Only this run's output: the log also holds earlier runs.
+    local tail_msg
+    tail_msg=$(tail -c "+$((log_offset + 1))" "$svc_log" 2>/dev/null | python3 -c "
+import sys
+text = sys.stdin.buffer.read().decode('utf-8', 'ignore')
+print(' '.join(text.split())[-280:])
+" 2>/dev/null || true)
+    SERVICE_ERROR_COUNT["$name"]=$(( ${SERVICE_ERROR_COUNT[$name]:-0} + 1 ))
+    SERVICE_LAST_ERROR["$name"]="exit $rc: ${tail_msg:-no output}"
+    log "CRON: $name failed with exit $rc"
+  fi
 
   SERVICE_STATUS["$name"]="scheduled"
   local cron
@@ -1329,7 +1348,7 @@ check_self_upgrade() {
   if [[ -x "$mgr" ]]; then
     # Fire-and-forget — manager will SIGTERM us via mac_unload. We exit on
     # signal; launchd reloads us from the new plist path.
-    CLAUDE_PLUGIN_ROOT="$newest_root" bash "$mgr" upgrade --plugin-root "$newest_root" >> "$LOG_FILE" 2>&1 &
+    CLAUDE_PLUGIN_ROOT="$newest_root" bash "$mgr" upgrade --plugin-root "$newest_root" >> "$LOG" 2>&1 &
     log "SELF-UPGRADE: triggered manager upgrade to $newest"
   else
     log "SELF-UPGRADE: manager not executable at $mgr — skipping"
