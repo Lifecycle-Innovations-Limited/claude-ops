@@ -39,7 +39,7 @@ cat .planning/evidence/LEDGER.md 2>/dev/null # existing evidence + plans
 
 ```bash
 cat "${CLAUDE_PLUGIN_ROOT}/scripts/registry.json" 2>/dev/null | \
-  jq '[.projects[] | {alias, name, revenue_stage: (.revenue_stage // "pre-revenue"), mrr: (.mrr // 0)}]'
+  jq '[.projects[] | {alias, name, revenue_stage: (.revenue_stage // .revenue.stage // "pre-revenue"), mrr: (.mrr // 0)}]'
 ```
 
 Registry MRR > 0 for this project means the *project* has payment evidence;
