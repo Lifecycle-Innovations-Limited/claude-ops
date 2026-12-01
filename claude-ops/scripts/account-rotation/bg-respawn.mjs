@@ -412,12 +412,17 @@ const CONTINUATION_PROMPT =
  * concurrent --resume (which corrupts state). Best-effort; never throws.
  * @param {string} sid session/job id
  * @param {(m:string)=>void} log
+ * @param {NodeJS.ProcessEnv} [env] environment of the respawned session (its credentials)
  */
-export function injectContinuation(sid, log) {
+export function injectContinuation(sid, log, env = process.env) {
   if (!INJECT_CONTINUATION_ENABLED) return;
   const lockDir = `/tmp/claude-continuation-lock-${sid}`;
   try {
     // Atomic mkdir lock — fails if another inject is already in flight for this sid.
+    // A lock older than the 30 s call timeout belongs to a run that died: reclaim it.
+    try {
+      if (Date.now() - statSync(lockDir).mtimeMs > 120_000) rmSync(lockDir, { recursive: true, force: true });
+    } catch {}
     mkdirSync(lockDir);
   } catch {
     log(`[bg-respawn] continuation inject for ${sid} skipped — lock held`);
@@ -428,9 +433,10 @@ export function injectContinuation(sid, log) {
     try {
       execSync('sleep 2');
     } catch {}
-    execFileSync(claudeBin(), ['--resume', String(sid), CONTINUATION_PROMPT], {
+    execFileSync(claudeBin(), ['--resume', String(sid), '-p', CONTINUATION_PROMPT], {
       timeout: 30_000,
       stdio: 'ignore',
+      env,
     });
     log(`[bg-respawn] injected continuation turn into ${sid}`);
   } catch (e) {
@@ -668,7 +674,7 @@ export function doRespawn(session, log, opts = {}) {
     }
     // Default-off. Only here: the new process is verified, and spares (no saved
     // state) returned earlier.
-    injectContinuation(session.id, log);
+    injectContinuation(session.id, log, childEnv);
 
     return true;
   } catch (e) {
