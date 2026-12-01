@@ -1,6 +1,6 @@
 ---
 name: ops-pmf
-description: "OPS on-demand: This skill should be used when the user asks to \"validate demand\", \"PMF check\", \"will this make money\", \"prove people want this\", \"MVP scope\", or before any build milestone starts on a project without demand evidence…"
+description: "OPS on-demand: This skill should be used when the user asks to \"validate demand\", \"PMF check\", \"will…"
 argument-hint: '[gate|mvp|prove|ledger|review] [project]'
 allowed-tools:
   - Bash
@@ -9,6 +9,8 @@ allowed-tools:
   - Grep
   - Glob
   - Agent
+  - TeamCreate
+  - SendMessage
   - AskUserQuestion
   - WebFetch
   - WebSearch
@@ -85,6 +87,19 @@ Interest is not evidence of willingness to pay. Only E2 and E3 count as demand p
 - **NO-REVENUE-PATH** (owner reports: **"geen verdienpad"**) — tier E0/E1 and no evidence plan, or an evidence plan whose deadline passed without new evidence. The milestone loses build priority. It is labelled, reported, and parked — never silently built anyway.
 
 A verdict is written to the ledger and to the milestone line in `.planning/STATE.md` (suffix `· PMF: PASS|EVIDENCE-PENDING|NO-REVENUE-PATH`). Verdicts expire: re-run `gate` at every milestone start and whenever the ledger gains an E2/E3 entry.
+
+---
+
+## Agent Teams support
+
+If `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` is set, use **Agent Teams** for the `review` and `prove` flows so the evidence scouts share context and report progress in real-time:
+
+```
+TeamCreate("pmf-evidence-team")
+Agent(team_name="pmf-evidence-team", name="pmf-scout", prompt="Gather demand-evidence signals for <project> (repo .planning state, registry revenue stage, payment/waitlist/pilot artefacts) and return a structured evidence snapshot with proposed ledger entries, each classified E0-E3 from counted facts only. Read-only: propose ledger updates, never write the ledger.")
+```
+
+If the flag is NOT set, use standard fire-and-forget subagents with the same prompt.
 
 ---
 

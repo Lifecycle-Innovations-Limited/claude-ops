@@ -1,6 +1,6 @@
 ---
 name: pmf-scout
-description: "OPS specialist: Demand-evidence scout — gathers PMF signals for a project and drafts ledger updates for ops-pmf"
+description: "OPS specialist: Demand-evidence scout"
 effort: medium
 maxTurns: 25
 tools:
