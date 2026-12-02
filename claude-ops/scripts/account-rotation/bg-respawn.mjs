@@ -23,12 +23,14 @@ import { normalizeClaudeModelArgs } from './model-args.mjs';
 import {
   closeSync,
   fstatSync,
+  linkSync,
   fsyncSync,
   openSync,
   readFileSync,
   readSync,
   readdirSync,
   renameSync,
+  rmSync,
   writeFileSync,
   appendFileSync,
   unlinkSync,
@@ -386,6 +388,97 @@ export function listLiveBgSessions() {
   return out;
 }
 
+// ── Post-swap continuation injection (F4) ───────────────────────────────────
+// `claude respawn <id>` re-execs a session with the transcript preserved but the
+// agent does NOT auto-resume its task — it just idles waiting for input. A
+// continuation turn nudges it to pick up where it left off.
+//
+// HAZARD: a `claude --resume <sid>` turn that overlaps the respawn (or another
+// --resume on the same sid) corrupts session state. We could NOT confirm a
+// fully corruption-safe mechanism in this environment, so per spec this is
+// DEFAULT-OFF behind CLAUDE_ROTATION_INJECT_CONTINUATION=1. When enabled we
+// guard three ways: (a) only after doRespawn has resolved the NEW pid (respawn
+// settled), (b) a per-sid lock dir so two daemons/ticks can't double-inject,
+// (c) a short settle delay. Even so, treat as experimental until a maintainer
+// validates it against a live fleet.
+const INJECT_CONTINUATION_ENABLED = process.env.CLAUDE_ROTATION_INJECT_CONTINUATION === '1';
+const CONTINUATION_PROMPT =
+  'Your session was hot-swapped from Bedrock to OAuth to stop metered spend. ' +
+  'Continue your previous work from where you left off.';
+
+/**
+ * Inject a one-shot continuation turn into a freshly-respawned session.
+ * No-op unless CLAUDE_ROTATION_INJECT_CONTINUATION=1. Per-sid lock prevents
+ * concurrent --resume (which corrupts state). Best-effort; never throws.
+ * @param {string} sid session/job id
+ * @param {(m:string)=>void} log
+ * @param {NodeJS.ProcessEnv} [env] environment of the respawned session (its credentials)
+ */
+export function injectContinuation(sid, log, env = process.env) {
+  if (!INJECT_CONTINUATION_ENABLED) return;
+  const lockFile = `/tmp/claude-continuation-lock-${sid}`;
+  // The pid comes first: another call reclaims the lock only when that pid is gone.
+  const token = `${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  const take = () => writeFileSync(lockFile, token, { flag: 'wx', mode: 0o600 });
+  try {
+    take();
+  } catch (err) {
+    // Reclaim only a lock whose owning process is gone. Age alone is not enough:
+    // a slow `claude --resume` must keep its lock, or two resumes could overlap.
+    // The stale file is moved aside by atomic rename, and what was moved is
+    // checked against what was judged stale, so a lock another process took in
+    // the meantime is put back instead of deleted.
+    let reclaimed = false;
+    try {
+      if (err.code !== 'EEXIST') throw err;
+      const seen = readFileSync(lockFile, 'utf8');
+      // Only a well-formed token whose pid is confirmed gone counts as stale. An
+      // empty or odd one may be a lock still being written by a live owner.
+      const owner = /^([1-9]\d*)-/.exec(seen);
+      if (owner && !pidAlive(Number(owner[1]))) {
+        const aside = `${lockFile}.stale-${token}`;
+        renameSync(lockFile, aside);
+        if (readFileSync(aside, 'utf8') === seen) {
+          rmSync(aside, { force: true });
+          take();
+          reclaimed = true;
+        } else {
+          // Put the other call's lock back. Keep the moved file if that fails.
+          try {
+            linkSync(aside, lockFile);
+            rmSync(aside, { force: true });
+          } catch {
+            if (existsSync(lockFile)) rmSync(aside, { force: true });
+          }
+        }
+      }
+    } catch {}
+    if (!reclaimed) {
+      log(`[bg-respawn] continuation inject for ${sid} skipped — lock held`);
+      return;
+    }
+  }
+  try {
+    // Brief settle so the re-exec'd session is fully attached before --resume.
+    try {
+      execSync('sleep 2');
+    } catch {}
+    execFileSync(claudeBin(), ['--resume', String(sid), '-p', CONTINUATION_PROMPT], {
+      timeout: 30_000,
+      stdio: 'ignore',
+      env,
+    });
+    log(`[bg-respawn] injected continuation turn into ${sid}`);
+  } catch (e) {
+    log(`[bg-respawn] continuation inject for ${sid} failed: ${e.message?.slice(0, 80)}`);
+  } finally {
+    try {
+      // Drop only a lock this call still owns.
+      if (readFileSync(lockFile, 'utf8') === token) rmSync(lockFile, { force: true });
+    } catch {}
+  }
+}
+
 export function doRespawn(session, log, opts = {}) {
   const route = readRouteState();
   clearLegacyRelayArtifacts(log);
@@ -610,6 +703,9 @@ export function doRespawn(session, log, opts = {}) {
     } catch (err) {
       log(`[bg-respawn] Error updating lease with new PID: ${err.message}`);
     }
+    // Default-off. Only here: the new process is verified, and spares (no saved
+    // state) returned earlier.
+    injectContinuation(session.id, log, childEnv);
 
     return true;
   } catch (e) {
