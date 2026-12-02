@@ -4,7 +4,7 @@ One line per milestone. Evidence entries are append-only; verdicts update in pla
 
 ## M1 Profit steering
 
-- Payer: UNANSWERED (internal tooling; no budget source recorded)
+- Payer: none (owner answer 2026-12-02: public plugin that serves the owner's other projects and public recognition; see PROJECT.md)
 - First euro: UNKNOWN
 - Evidence tier: E0
 - Verdict: NO-REVENUE-PATH (assessment of the recorded inputs, 2026-12-02; no live gate interview)
@@ -14,7 +14,10 @@ One line per milestone. Evidence entries are append-only; verdicts update in pla
 | Date | Type | Tier | Fact | Source |
 | ---- | ---- | ---- | ---- | ------ |
 | (none) | | | No payment, deposit, LOI or pilot counted | n/a |
+| 2026-12-02 | public signal | E1 | 565 stars, 64 forks, 1 watcher, 3 open issues | GitHub repo API, read 2026-12-02 |
+| 2026-12-02 | public signal | E1 | Non-fleet commit authors: 6 logins (hypehouseagency 13 commits, viktor958 3, ringo380 2, wuzX56 1, nickvelten 1, TogithaNisal 1); any link between them and the company is UNKNOWN | GitHub contributors API |
+| 2026-12-02 | public signal | UNKNOWN | Installs and clones: not readable (traffic API returns 403 for this integration) | GitHub traffic API |
 
 ### Gate notes
 
-- 2026-12-02 Q1 (who pays), Q2 (pain proof), Q3 (first euro), Q4 (smallest sellable version), Q5 (evidence): UNANSWERED. Q6: no evidence plan is recorded. An unanswered question scores E0 and does not block work already authorized; it parks new feature priority.
+- 2026-12-02 Q1 (who pays): answered by the owner, nobody directly (see Payer). Q2 (pain proof), Q3 (first euro), Q4 (smallest sellable version), Q5 (evidence): UNANSWERED or not applicable. Q6: no evidence plan is recorded. An unanswered question scores E0 and does not block work already authorized; it parks new feature priority.
