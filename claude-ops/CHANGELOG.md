@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## [3.14.0] - 2026-12-02
+
 ### Fixed
 - Daemon: memory extractions started early by new messages now record their exit code in `daemon-health.json`, like scheduled runs.
 - Daemon: a cron job that exits non-zero now raises `error_count` and sets `last_error` in `daemon-health.json`, and `/ops:daemon check` fails it. Successful runs set `last_success`. (#1085)
@@ -18,6 +20,7 @@
 - Plugin-root `CLAUDE.md` pointer now reads "Rules 0–18" (it still said 0–10).
 - Daemon: on Linux hosts without a reachable systemd user manager (containers, SSH without lingering), `ops-daemon.sh` no longer exits at startup.
 - Account rotation: restored the default-off post-respawn continuation turn (`CLAUDE_ROTATION_INJECT_CONTINUATION=1`) that #698 deleted, and run its test.
+
 
 ## [3.13.0] - 2026-12-01
 
