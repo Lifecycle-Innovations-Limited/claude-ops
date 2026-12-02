@@ -1,6 +1,21 @@
 # Root-level gitignore for the marketplace wrapper repo
 .claude/
-.planning/
+.planning/*
+!.planning/config.json
+!.planning/PROJECT.md
+!.planning/REQUIREMENTS.md
+!.planning/ROADMAP.md
+!.planning/STATE.md
+!.planning/MILESTONES.md
+!.planning/evidence/
+.planning/evidence/*
+!.planning/evidence/LEDGER.md
+!.planning/phases/
+.planning/phases/*
+!.planning/phases/18-profit-steering/
+.planning/phases/18-profit-steering/*
+!.planning/phases/18-profit-steering/18-*-PLAN.md
+!.planning/phases/18-profit-steering/18-*-SUMMARY.md
 .DS_Store
 node_modules/
 *.log
