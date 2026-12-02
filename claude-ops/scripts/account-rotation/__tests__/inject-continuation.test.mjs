@@ -84,6 +84,17 @@ test('injectContinuation enabled: an old lock whose owner is alive is kept', asy
   assert.equal(r.lockLeft, true);
 });
 
+test('injectContinuation enabled: an empty or malformed lock is treated as held', async () => {
+  for (const [name, body] of [
+    ['empty', ''],
+    ['junk', 'junk'],
+  ]) {
+    const r = await runEnabled(`t-${name}-${process.pid}`, ({ lock, writeFileSync }) => writeFileSync(lock, body));
+    assert.deepEqual(r.calls, [], name);
+    assert.equal(r.lockLeft, true, name);
+  }
+});
+
 test('injectContinuation enabled: a lock whose owner died is reclaimed', async () => {
   const r = await runEnabled(`t-stale-${process.pid}`, ({ lock, writeFileSync, utimesSync }) => {
     writeFileSync(lock, '2147483646-dead-owner');

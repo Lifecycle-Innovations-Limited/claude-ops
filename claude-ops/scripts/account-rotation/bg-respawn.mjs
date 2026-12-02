@@ -432,7 +432,10 @@ export function injectContinuation(sid, log, env = process.env) {
     try {
       if (err.code !== 'EEXIST') throw err;
       const seen = readFileSync(lockFile, 'utf8');
-      if (!pidAlive(Number(seen.split('-')[0]))) {
+      // Only a well-formed token whose pid is confirmed gone counts as stale. An
+      // empty or odd one may be a lock still being written by a live owner.
+      const owner = /^([1-9]\d*)-/.exec(seen);
+      if (owner && !pidAlive(Number(owner[1]))) {
         const aside = `${lockFile}.stale-${token}`;
         renameSync(lockFile, aside);
         if (readFileSync(aside, 'utf8') === seen) {
