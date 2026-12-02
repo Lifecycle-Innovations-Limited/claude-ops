@@ -6,6 +6,7 @@
 - `ops-rules-context.sh` rejects an unsupported event name (exit 64, no output) instead of emitting a payload for it. (#1114)
 - `ops-release`: a skipped CI check no longer stalls the CI wait until its 900 s deadline; "skipping" counts as finished, failing and pending checks still block. (NEX-380)
 - `ops-release`: a skipped optional CI check no longer stalls the CI wait until its 900 s deadline; "skipping" counts as finished, failing and pending checks still block. (#1113)
+- `ops-release`: a skipped optional CI check no longer stalls the CI wait until its 900 s deadline; a skipped check outside the required list counts as finished; skipped required, failing and pending checks still block. (#1113)
 
 ## [3.14.0] - 2026-12-02
 
