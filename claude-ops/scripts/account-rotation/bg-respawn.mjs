@@ -417,12 +417,14 @@ const CONTINUATION_PROMPT =
 export function injectContinuation(sid, log, env = process.env) {
   if (!INJECT_CONTINUATION_ENABLED) return;
   const lockFile = `/tmp/claude-continuation-lock-${sid}`;
+  // The pid comes first: another call reclaims the lock only when that pid is gone.
   const token = `${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}`;
   const take = () => writeFileSync(lockFile, token, { flag: 'wx', mode: 0o600 });
   try {
     take();
   } catch (err) {
-    // Reclaim only a lock whose owner is gone or older than the 30 s call timeout.
+    // Reclaim only a lock whose owning process is gone. Age alone is not enough:
+    // a slow `claude --resume` must keep its lock, or two resumes could overlap.
     // The stale file is moved aside by atomic rename, and what was moved is
     // checked against what was judged stale, so a lock another process took in
     // the meantime is put back instead of deleted.
@@ -430,7 +432,7 @@ export function injectContinuation(sid, log, env = process.env) {
     try {
       if (err.code !== 'EEXIST') throw err;
       const seen = readFileSync(lockFile, 'utf8');
-      if (Date.now() - statSync(lockFile).mtimeMs > 120_000) {
+      if (!pidAlive(Number(seen.split('-')[0]))) {
         const aside = `${lockFile}.stale-${token}`;
         renameSync(lockFile, aside);
         if (readFileSync(aside, 'utf8') === seen) {
@@ -438,10 +440,13 @@ export function injectContinuation(sid, log, env = process.env) {
           take();
           reclaimed = true;
         } else {
+          // Put the other call's lock back. Keep the moved file if that fails.
           try {
             linkSync(aside, lockFile);
-          } catch {}
-          rmSync(aside, { force: true });
+            rmSync(aside, { force: true });
+          } catch {
+            if (existsSync(lockFile)) rmSync(aside, { force: true });
+          }
         }
       }
     } catch {}
