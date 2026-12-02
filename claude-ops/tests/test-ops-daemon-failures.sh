@@ -78,7 +78,7 @@ daemon_fn() { awk -v start="^$1\\\\(\\\\) \\\\{" '$0 ~ start {on=1} on {print} o
   echo '{"last_run":"2020-01-01T00:00:00Z"}' > "$DATA_DIR/memories/.health"
   chat='{"LastMessageTS":"2021-01-01T00:00:00Z"}'
   echo "{\"data\":[$chat,$chat,$chat,$chat]}" > "$DATA_DIR/cache/wacli_chats.json"
-  printf '#!/usr/bin/env bash\necho "no auth"\nexit 4\n' > "$DATA_DIR/bin/ops-memory-to-desk.sh"
+  printf '#!/usr/bin/env bash\nsleep 1\necho "no auth"\nexit 4\n' > "$DATA_DIR/bin/ops-memory-to-desk.sh"
   chmod +x "$DATA_DIR/bin/ops-memory-to-desk.sh"
 
   trigger_smart_memory_extraction
