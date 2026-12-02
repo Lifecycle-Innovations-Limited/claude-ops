@@ -1,8 +1,12 @@
-# State
-
-updated: 2026-12-02
+---
 current_milestone: M1
 current_phase: 18
+updated: 2026-12-02
+---
+
+# State
+
+Current Phase: 18 (Profit-steering delivery)
 
 - M1: Profit steering — in progress · PMF: NO-REVENUE-PATH (no payer or evidence recorded; see `evidence/LEDGER.md`)
 

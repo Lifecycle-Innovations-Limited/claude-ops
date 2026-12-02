@@ -2,13 +2,17 @@
 
 A Claude Code plugin ("Business Operating System"): skills, agents, hooks and daemons that run a business from the terminal. Public repository: no personal data, no secrets (ops-rules Rule 0).
 
-## What this is
+## What This Is
 
 `ops-marketplace` distributes the `ops` plugin from `claude-ops/`. It is built by the owner's fleet and intended for use by the project agents. Rule 18 is the written policy that tells agents to steer toward profit; whether agents actually follow it across the fleet is not measured yet.
 
-## Core value
+## Core Value
 
 The intent is that every agent steers its project toward profit: money in above money out, sustained. The plugin is meant to make that visible (revenue and cost from real sources), guided by policy (ops-rules Rule 18), gated by `ops-pmf` (the PMF gate), and reliable (daemons report failures instead of hiding them).
+
+## Requirements
+
+The numbered requirements R1 to R9 and their acceptance live in `REQUIREMENTS.md`.
 
 ## Revenue Model & PMF
 
