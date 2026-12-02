@@ -1,6 +1,10 @@
 # Root-level gitignore for the marketplace wrapper repo
 .claude/
-.planning/
+.planning/*
+!.planning/config.json
+!.planning/*.md
+!.planning/phases/
+!.planning/evidence/
 .DS_Store
 node_modules/
 *.log
