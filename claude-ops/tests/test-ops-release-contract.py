@@ -30,8 +30,11 @@ class ReleaseTests(unittest.TestCase):
         for bucket in ('skipping', 'neutral', 'pending', 'fail', 'cancel', 'pass'):
             expected = 'true' if bucket == 'pass' else 'false'
             value = json.dumps([{'name': 'required', 'bucket': bucket}])
-            code = 'checks_json=\'' + value + '\'; ' + predicate + '; test "$all_finished" = ' + expected
+            code = 'required_checks=\'["required"]\'; checks_json=\'' + value + '\'; ' + predicate + '; test "$all_finished" = ' + expected
             self.assertEqual(subprocess.run(['bash', '-c', code]).returncode, 0, bucket)
+        # A skipped check outside the required list (the optional claude job) must not stall the wait.
+        code = 'required_checks=\'["required"]\'; checks_json=\'[{"name":"required","bucket":"pass"},{"name":"claude","bucket":"skipping"}]\'; ' + predicate + '; test "$all_finished" = true'
+        self.assertEqual(subprocess.run(['bash', '-c', code]).returncode, 0)
         required_line = next(line for line in text.splitlines() if line.strip().startswith('required_seen='))
         code = 'checks_json=\'[{"name":"one","bucket":"pass"}]\'; required_checks=\'["one","missing"]\'; ' + required_line + '; test "$required_seen" = false'
         self.assertEqual(subprocess.run(['bash', '-c', code]).returncode, 0)
