@@ -10,6 +10,12 @@
 !.planning/evidence/
 .planning/evidence/*
 !.planning/evidence/LEDGER.md
+!.planning/phases/
+.planning/phases/*
+!.planning/phases/18-profit-steering/
+.planning/phases/18-profit-steering/*
+!.planning/phases/18-profit-steering/18-*-PLAN.md
+!.planning/phases/18-profit-steering/18-*-SUMMARY.md
 .DS_Store
 node_modules/
 *.log
