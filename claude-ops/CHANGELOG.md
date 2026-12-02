@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Fixed
+- Daemon: memory extractions started early by new messages now record their exit code in `daemon-health.json`, like scheduled runs.
 - Daemon: a cron job that exits non-zero now raises `error_count` and sets `last_error` in `daemon-health.json`, and `/ops:daemon check` fails it. Successful runs set `last_success`. (#1085)
 - Daemon: self-upgrade on version drift no longer crashes on the undefined `LOG_FILE`. (#1085)
 - `inbox-digest` no longer aborts on hosts without a WhatsApp bridge. (#1085)
