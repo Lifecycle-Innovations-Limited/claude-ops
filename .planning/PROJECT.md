@@ -4,11 +4,11 @@ A Claude Code plugin ("Business Operating System"): skills, agents, hooks and da
 
 ## What this is
 
-`ops-marketplace` distributes the `ops` plugin from `claude-ops/`. It is built by the owner's fleet and consumed by every project agent, so Rule 18 is the written policy that tells agents to steer toward profit; whether agents actually follow it across the fleet is not measured yet.
+`ops-marketplace` distributes the `ops` plugin from `claude-ops/`. It is built by the owner's fleet and intended for use by the project agents. Rule 18 is the written policy that tells agents to steer toward profit; whether agents actually follow it across the fleet is not measured yet.
 
 ## Core value
 
-Every agent steers its project toward profit: money in above money out, sustained. The plugin makes that visible (revenue and cost from real sources), guided by policy (ops-rules Rule 18) and gated by `ops-pmf` (the PMF gate) and reliable (daemons report failures instead of hiding them).
+The intent is that every agent steers its project toward profit: money in above money out, sustained. The plugin is meant to make that visible (revenue and cost from real sources), guided by policy (ops-rules Rule 18), gated by `ops-pmf` (the PMF gate), and reliable (daemons report failures instead of hiding them).
 
 ## Revenue Model & PMF
 
@@ -16,7 +16,7 @@ Every agent steers its project toward profit: money in above money out, sustaine
 - First euro: UNKNOWN
 - Price: UNKNOWN
 - Demand evidence: E0, none counted (source: `.planning/evidence/LEDGER.md`)
-- Gate verdict: NO-REVENUE-PATH (assessment of the recorded inputs on 2026-12-02 by the `ops-pmf` rules, no live gate interview), until the payer question is answered
+- Gate verdict: NO-REVENUE-PATH (assessment of the recorded inputs on 2026-12-02 by the `ops-pmf` rules, no live gate interview), reassessed when evidence is recorded (an E2 or E3 entry) or a payer and evidence plan are recorded; naming a payer alone does not clear the gate
 - Smallest sellable version: UNANSWERED
 
 ## Constraints
