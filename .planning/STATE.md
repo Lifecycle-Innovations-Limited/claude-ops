@@ -8,6 +8,10 @@ updated: 2026-12-02
 
 Current Phase: 18 (Profit-steering delivery)
 
+- M1 requirements recorded as met: 4 of 10 (R1–R4), as recorded in `REQUIREMENTS.md`.
+- Phase 18 plan records with a matching summary: 0 of 1. `phases/18-profit-steering/18-01-PLAN.md` has no matching summary.
+- Phase 18 execution progress: UNKNOWN. The summary count measures planning records only.
+
 - M1: Profit steering — in progress · PMF: NO-REVENUE-PATH for direct revenue; owner purpose = internal cost and profit steering (R8) plus public recognition (R10); see `PROJECT.md`
 
 last_delivery: PRs #1103 to #1108 merged to main (all six on 2026-12-02 Amsterdam time), merge SHAs a8f1622f20c0, f107f241d359, c4b5011ac502, 303d19e967fb, d017c8080792 and 8fa942058551; v3.14.0 published (release PR #1110, merge c65be959bd56); GSD bootstrap PR #1111 merged (a58b6712efb8)
