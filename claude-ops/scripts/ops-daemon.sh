@@ -816,6 +816,31 @@ if urgent:
   date +%s > "$LAST_CHECK"
 }
 
+# Collects the exit code of an early-triggered memory extraction.
+#   $1 = 1 to wait for it to finish (--run-once, which exits right after), else
+#        only collect when it has already ended.
+collect_early_memory_run() {
+  [[ -n "$MEM_RUN_PID" ]] || return 0
+  if [[ "$1" != 1 ]] && kill -0 "$MEM_RUN_PID" 2>/dev/null; then
+    # A finished child that bash has not reaped yet still answers kill -0.
+    [[ "$(ps -o stat= -p "$MEM_RUN_PID" 2>/dev/null)" == Z* ]] || return 0
+  fi
+  local mem_rc=0
+  wait "$MEM_RUN_PID" 2>/dev/null || mem_rc=$?
+  local pid="$MEM_RUN_PID"
+  MEM_RUN_PID=""
+  # 127: the status is no longer known. Record nothing rather than a failure.
+  if (( mem_rc == 127 )); then
+    log "BRAIN: exit status of memory extraction pid=$pid is unavailable — not recorded"
+    return 0
+  fi
+  # Never move last_run backwards past a cron run that started meanwhile.
+  if (( MEM_RUN_STARTED > ${SERVICE_LAST_RUN[memory-extractor]:-0} )); then
+    SERVICE_LAST_RUN["memory-extractor"]=$MEM_RUN_STARTED
+  fi
+  record_run_result memory-extractor "$mem_rc" "$LOG_DIR/memory-extractor.log" "$MEM_RUN_OFFSET"
+}
+
 # Trigger memory extraction early when new high-value messages arrive.
 #
 # This is an "run EARLIER than the next scheduled run", not a second schedule.
@@ -851,16 +876,7 @@ if urgent:
 trigger_smart_memory_extraction() {
   # This path runs the extractor in the background, so its exit code is
   # collected on a later pass. Must stay ahead of the throttles below.
-  if [[ -n "$MEM_RUN_PID" ]] && ! kill -0 "$MEM_RUN_PID" 2>/dev/null; then
-    local mem_rc=0
-    wait "$MEM_RUN_PID" 2>/dev/null || mem_rc=$?
-    # Never move last_run backwards past a cron run that started meanwhile.
-    if (( MEM_RUN_STARTED > ${SERVICE_LAST_RUN[memory-extractor]:-0} )); then
-      SERVICE_LAST_RUN["memory-extractor"]=$MEM_RUN_STARTED
-    fi
-    record_run_result memory-extractor "$mem_rc" "$LOG_DIR/memory-extractor.log" "$MEM_RUN_OFFSET"
-    MEM_RUN_PID=""
-  fi
+  collect_early_memory_run 0
 
   local MEMORY_TRIGGER="$DATA_DIR/cache/.memory_trigger_ts"
   # Prefer the desk wrapper when it is installed. It runs the same extractor,
@@ -2024,6 +2040,11 @@ while true; do
   # so timer-driven hosts (systemd .timer, Task Scheduler) don't accumulate
   # overlapping long-lived daemon processes.
   if [[ $OPS_RUN_ONCE -eq 1 ]]; then
+    # The process ends here, so an extraction it started would lose its result.
+    if [[ -n "$MEM_RUN_PID" ]]; then
+      collect_early_memory_run 1
+      write_daemon_health
+    fi
     log "RUN-ONCE: single pass complete — exiting"
     exit 0
   fi
