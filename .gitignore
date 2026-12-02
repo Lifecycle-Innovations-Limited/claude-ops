@@ -2,9 +2,14 @@
 .claude/
 .planning/*
 !.planning/config.json
-!.planning/*.md
-!.planning/phases/
+!.planning/PROJECT.md
+!.planning/REQUIREMENTS.md
+!.planning/ROADMAP.md
+!.planning/STATE.md
+!.planning/MILESTONES.md
 !.planning/evidence/
+.planning/evidence/*
+!.planning/evidence/LEDGER.md
 .DS_Store
 node_modules/
 *.log

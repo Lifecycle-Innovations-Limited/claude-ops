@@ -7,7 +7,7 @@ One line per milestone. Evidence entries are append-only; verdicts update in pla
 - Payer: UNANSWERED (internal tooling; no budget source recorded)
 - First euro: UNKNOWN
 - Evidence tier: E0
-- Verdict: NO-REVENUE-PATH (gate run: 2026-12-02)
+- Verdict: NO-REVENUE-PATH (assessment of the recorded inputs, 2026-12-02; no live gate interview)
 
 ### Evidence (counted facts only, each with a source)
 
@@ -17,4 +17,4 @@ One line per milestone. Evidence entries are append-only; verdicts update in pla
 
 ### Gate notes
 
-- 2026-12-02 Q1 (who pays), Q2 (pain proof), Q3 (first euro), Q4 (smallest sellable version), Q5 (evidence): UNANSWERED. Q6: no evidence plan, because naming its owner needs the payer decision. An unanswered question scores E0 and does not block work already authorized; it parks new feature priority.
+- 2026-12-02 Q1 (who pays), Q2 (pain proof), Q3 (first euro), Q4 (smallest sellable version), Q5 (evidence): UNANSWERED. Q6: no evidence plan is recorded. An unanswered question scores E0 and does not block work already authorized; it parks new feature priority.

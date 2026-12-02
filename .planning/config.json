@@ -1,7 +1,12 @@
 {
-  "gsd": {
+  "gsd_core": {
     "package": "@opengsd/gsd-core",
     "version": "1.24.0",
     "commit": "9302bb79b05978f2f061cbaf0cfe4e9929dac960"
+  },
+  "agent_skills": {
+    "planner": ["ops-pmf"],
+    "roadmapper": ["ops-pmf"],
+    "milestone-auditor": ["ops-pmf"]
   }
 }
