@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Fixed
+- `ops-rules-context.sh` rejects an unsupported event name (exit 64, no output) instead of emitting a payload for it. (NEX-383)
+
 ## [3.14.0] - 2026-12-02
 
 ### Fixed

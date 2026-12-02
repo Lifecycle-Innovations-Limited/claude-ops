@@ -3,6 +3,12 @@
 # Usage: ops-rules-context.sh [EVENT]   (EVENT defaults to SessionStart)
 # SubagentStart is how the agents in agents/ get the rules: they do not load the skill.
 set -euo pipefail
+# Only the two events this context is written for. A typo in hooks.json must fail
+# loudly here, not emit a payload whose hookEventName Claude Code would reject.
+case "${1:-SessionStart}" in
+  SessionStart|SubagentStart) ;;
+  *) echo "ops-rules-context.sh: unsupported event '${1}'" >&2; exit 64 ;;
+esac
 python3 - "${1:-SessionStart}" <<'PY'
 import json
 import sys
