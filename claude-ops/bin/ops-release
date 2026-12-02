@@ -250,7 +250,7 @@ release_review_gate() {
   jq -e --argjson required "$RELEASE_REQUIRED_CHECKS" '
     type == "array" and length > 0
     and (($required - [.[].name]) | length) == 0
-    and all(.[]; .bucket == "pass")
+    and all(.[]; .bucket == "pass" or .bucket == "skipping")
   ' <<<"$checks" >/dev/null || return 1
   # Last read immediately precedes --match-head-commit; a concurrent head or
   # conflict change cannot borrow thread/check proof from the earlier head.
@@ -304,7 +304,7 @@ wait_for_release_ci() {
     fi
 
     required_seen="$(jq -r --argjson required "$required_checks" '(($required - [.[].name]) | length) == 0' <<<"$checks_json")"
-    all_finished="$(jq -r 'length > 0 and all(.[]; .bucket == "pass")' <<<"$checks_json")"
+    all_finished="$(jq -r 'length > 0 and all(.[]; .bucket == "pass" or .bucket == "skipping")' <<<"$checks_json")"
     if [ "$required_seen" = true ] && [ "$all_finished" = true ]; then
       if ! confirmed_head="$(pr_head_sha "$pr_url" "$request_timeout")"; then
         echo "ops-release: PR head recheck failed — retrying until the CI deadline" >&2
