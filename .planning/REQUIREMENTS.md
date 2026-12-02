@@ -12,6 +12,7 @@ Status as of 2026-12-02. "Met" means merged to `main` with CI green on the final
 | R6 | Agents see the project's money facts at session and subagent start | Hook output includes verdict, payer, first-euro date, evidence deadline from `.planning`; unknown fields print UNKNOWN | Not started | none |
 | R7 | Overdue evidence plans are flagged | Daily daemon check lists plans past their 14-day deadline in `daemon-health.json` | Not started | none |
 | R8 | Measured per-project baseline of agent cost and profit-steering decisions, so any savings claim is a measured internal cost reduction, not revenue; first euro stays UNKNOWN (internal path, no outside party) | A baseline file per project listing agent cost per period (source named) and each logged profit-steering decision with its expected money effect; missing figures print UNKNOWN; `ops-revenue` shows revenue minus cost per project from it; first checkpoint: baseline for 1 project | Not started | Linear NEX-379 |
+| R10 | Public recognition is tracked with honest signals | A dated signals table in `evidence/LEDGER.md` with stars, forks, outside contributors and installs (UNKNOWN where unreadable), refreshed at each weekday round; no figure is estimated | In progress | First reading 2026-12-02 in `evidence/LEDGER.md`, Linear NEX-381 |
 | R9 | A tagged release carries M1 | GitHub release `v3.14.0` published and read back | In progress | `release/v3.14.0` PR #1110 |
 
-Held (not in scope without the owner): who pays for claude-ops, spending or contracts, external communication, deleting or hiding GitHub issue #1017, irreversible data actions.
+Held (not in scope without the owner): spending or contracts, external communication, deleting or hiding GitHub issue #1017, irreversible data actions.

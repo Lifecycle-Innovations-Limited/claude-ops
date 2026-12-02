@@ -12,16 +12,20 @@ The intent is that every agent steers its project toward profit: money in above 
 
 ## Requirements
 
-The numbered requirements R1 to R9 and their acceptance live in `REQUIREMENTS.md`.
+The numbered requirements R1 to R10 and their acceptance live in `REQUIREMENTS.md`.
 
 ## Revenue Model & PMF
 
-- Who pays: UNANSWERED. claude-ops is internal tooling; no external payer is recorded. The owner decides who the payer is, or whether the plugin is cost-only infrastructure whose value is the profit of the projects it steers.
-- First euro: UNKNOWN
-- Price: UNKNOWN
-- Demand evidence: E0, none counted (source: `.planning/evidence/LEDGER.md`)
-- Gate verdict: NO-REVENUE-PATH (assessment of the recorded inputs on 2026-12-02 by the `ops-pmf` rules, no live gate interview), reassessed when evidence is recorded (an E2 or E3 entry) or a payer and evidence plan are recorded; naming a payer alone does not clear the gate
-- Smallest sellable version: UNANSWERED
+Owner answer recorded 2026-12-02 (06:59 UTC, in the Space): claude-ops is a public plugin and tool made to help all of the owner's other projects, and to earn more recognition in the vibe-coding and AI world for the company and the owner.
+
+- Who pays: nobody, directly. No external payer, no budget source, no price.
+- First euro: UNKNOWN. There is no direct revenue path; none is claimed.
+- Price: none (MIT-licensed public plugin).
+- Value goal 1, internal: lower agent cost and better profit steering across the owner's other projects. Measured through the baseline in R8 (NEX-379), first checkpoint 2026-12-09. A saving is internal cost reduction, never revenue.
+- Value goal 2, public recognition for the company and the owner in the AI and vibe-coding world. Tracked through honest public signals in R10 (stars, forks, outside contributors; installs where readable). A figure that cannot be read is UNKNOWN.
+- Demand evidence: E0 for paid demand, none counted (source: `.planning/evidence/LEDGER.md`). Public signals are E1 interest at best and do not count as demand proof.
+- Gate verdict: NO-REVENUE-PATH for direct revenue (assessment of the recorded inputs on 2026-12-02 by the `ops-pmf` rules). The owner has set the plugin's purpose as the two value goals above, so work is prioritised by those goals. Reassess if a payer or an E2/E3 entry is ever recorded.
+- Smallest sellable version: not applicable (nothing is sold).
 
 ## Constraints
 
