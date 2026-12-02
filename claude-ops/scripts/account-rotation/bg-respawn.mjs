@@ -23,8 +23,8 @@ import { normalizeClaudeModelArgs } from './model-args.mjs';
 import {
   closeSync,
   fstatSync,
+  linkSync,
   fsyncSync,
-  mkdirSync,
   openSync,
   readFileSync,
   readSync,
@@ -416,17 +416,39 @@ const CONTINUATION_PROMPT =
  */
 export function injectContinuation(sid, log, env = process.env) {
   if (!INJECT_CONTINUATION_ENABLED) return;
-  const lockDir = `/tmp/claude-continuation-lock-${sid}`;
+  const lockFile = `/tmp/claude-continuation-lock-${sid}`;
+  const token = `${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  const take = () => writeFileSync(lockFile, token, { flag: 'wx', mode: 0o600 });
   try {
-    // Atomic mkdir lock — fails if another inject is already in flight for this sid.
-    // A lock older than the 30 s call timeout belongs to a run that died: reclaim it.
+    take();
+  } catch (err) {
+    // Reclaim only a lock whose owner is gone or older than the 30 s call timeout.
+    // The stale file is moved aside by atomic rename, and what was moved is
+    // checked against what was judged stale, so a lock another process took in
+    // the meantime is put back instead of deleted.
+    let reclaimed = false;
     try {
-      if (Date.now() - statSync(lockDir).mtimeMs > 120_000) rmSync(lockDir, { recursive: true, force: true });
+      if (err.code !== 'EEXIST') throw err;
+      const seen = readFileSync(lockFile, 'utf8');
+      if (Date.now() - statSync(lockFile).mtimeMs > 120_000) {
+        const aside = `${lockFile}.stale-${token}`;
+        renameSync(lockFile, aside);
+        if (readFileSync(aside, 'utf8') === seen) {
+          rmSync(aside, { force: true });
+          take();
+          reclaimed = true;
+        } else {
+          try {
+            linkSync(aside, lockFile);
+          } catch {}
+          rmSync(aside, { force: true });
+        }
+      }
     } catch {}
-    mkdirSync(lockDir);
-  } catch {
-    log(`[bg-respawn] continuation inject for ${sid} skipped — lock held`);
-    return;
+    if (!reclaimed) {
+      log(`[bg-respawn] continuation inject for ${sid} skipped — lock held`);
+      return;
+    }
   }
   try {
     // Brief settle so the re-exec'd session is fully attached before --resume.
@@ -443,7 +465,8 @@ export function injectContinuation(sid, log, env = process.env) {
     log(`[bg-respawn] continuation inject for ${sid} failed: ${e.message?.slice(0, 80)}`);
   } finally {
     try {
-      rmSync(lockDir, { recursive: true, force: true });
+      // Drop only a lock this call still owns.
+      if (readFileSync(lockFile, 'utf8') === token) rmSync(lockFile, { force: true });
     } catch {}
   }
 }
