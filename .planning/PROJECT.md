@@ -35,4 +35,4 @@ Owner answer recorded 2026-12-02 (06:59 UTC, in the Space): claude-ops is a publ
 
 ## Legacy history
 
-`.planning/phases/phase-09` to `phase-17` hold shipment records for earlier phases (09 and 10 as completion summaries, 11 to 17 explicitly backfilled). They are kept as is.
+`.planning/phases/09-legacy` to `17-legacy` hold shipment records for earlier phases (09 and 10 as completion summaries, 11 to 17 explicitly backfilled). They are kept as is.
