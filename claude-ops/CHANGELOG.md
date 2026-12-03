@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Added
+- `ops-revenue` shows revenue minus agent cost per project from `.planning/evidence/BASELINE-<project>.md`, read by the new `bin/ops-revenue-baseline`. A private, UNKNOWN, missing or malformed input never becomes a number, and revenue minus cost is UNKNOWN unless both sides are known. (#1119)
+
 ### Fixed
 - `ops-rules-context.sh` rejects an unsupported event name (exit 64, no output) instead of emitting a payload for it. (#1114)
 - `ops-rules-context.sh` also rejects an explicit empty event name (exit 64, no output); only a missing argument defaults to `SessionStart`.
