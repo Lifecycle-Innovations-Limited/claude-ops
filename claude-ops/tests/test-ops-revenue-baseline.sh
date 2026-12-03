@@ -239,6 +239,75 @@ doc comment-row "$REV8" '| Read (UTC) | Agent cost |
 expect "comment inside the cost table -> cost UNAVAILABLE, net UNKNOWN" comment-row \
   '[.cost.display, .net.display, (.net.value | tostring)] | join(" ")' "UNAVAILABLE UNKNOWN null"
 
+# ── Strict subset: what cannot be modelled exactly is unavailable ────────────
+# The only Not covered section sits inside a <pre> block: no revenue is stated.
+printf '<pre>\n## Not covered\n%s\n</pre>\n\n## Agent cost per period\n%s\n' "$REV8" "$COST750" | raw in-pre
+expect "section inside a <pre> block -> no number" in-pre \
+  '[.revenue.display, .net.display, (.net.value | tostring)] | join(" ")' "UNAVAILABLE UNKNOWN null"
+
+# The same inside a code fence nested in a list item.
+printf -- '- Example:\n\n  ```markdown\n  ## Not covered\n  | Field | Value |\n  | --- | --- |\n  | Revenue | 08 |\n  ```\n\n## Agent cost per period\n%s\n' "$COST750" | raw fence-in-list
+expect "section inside a fence nested in a list -> no number" fence-in-list \
+  '[.revenue.display, .net.display, (.net.value | tostring)] | join(" ")' "UNAVAILABLE UNKNOWN null"
+
+# A heading nested in a block quote is not interpreted either.
+printf '> ## Not covered\n> | Field | Value |\n> | --- | --- |\n> | Revenue | 08 |\n\n## Agent cost per period\n%s\n' "$COST750" | raw in-quote
+expect "section inside a block quote -> no number" in-quote \
+  '[.revenue.display, .net.display] | join(" ")' "UNAVAILABLE UNKNOWN"
+
+# A second Revenue row written as **Revenue** renders as Revenue: two rows.
+doc bold-dup '| Field | Value |
+| --- | --- |
+| Revenue | 08 |
+| **Revenue** | Measured privately (restricted record) |' "$COST750"
+expect "bold duplicate Revenue row -> revenue UNAVAILABLE" bold-dup \
+  '[.revenue.display, .revenue.reason, .net.display] | join(" / ")' \
+  "UNAVAILABLE / more than one Revenue row / UNKNOWN"
+doc case-dup '| Field | Value |
+| --- | --- |
+| Revenue | 08 |
+| revenue | UNKNOWN |' "$COST750"
+expect "duplicate Revenue row in another case -> revenue UNAVAILABLE" case-dup \
+  '[.revenue.display, .net.display] | join(" ")' "UNAVAILABLE UNKNOWN"
+# A label written with an entity could render as Revenue: it is not interpreted.
+doc entity-dup '| Field | Value |
+| --- | --- |
+| Revenue | 08 |
+| &#82;evenue | UNKNOWN |' "$COST750"
+expect "label with an entity -> revenue UNAVAILABLE" entity-dup \
+  '[.revenue.display, .net.display] | join(" ")' "UNAVAILABLE UNKNOWN"
+# A single Revenue row written in bold is still the Revenue row: 8 - 7.50 = 0.50.
+doc bold-only '| Field | Value |
+| --- | --- |
+| **Revenue** | 08 |' "$COST750"
+expect "a bold Revenue label is the Revenue row" bold-only '.net.value' "0.50"
+
+# A comment opened inside a list item hides what follows when rendered.
+printf '## Not covered\n- <!--\n\n%s\n\n## Agent cost per period\n%s\n' "$REV8" "$COST750" | raw comment-in-list
+expect "comment opened inside a list item -> no number" comment-in-list \
+  '[.revenue.display, .net.display, (.net.value | tostring)] | join(" ")' "UNAVAILABLE UNKNOWN null"
+
+# An indented line between rows ends the rendered table at the first row, so
+# the later row is not the latest reading.
+doc indent-mid "$REV8" "$(printf '| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n\tnote | 5\n| 2030-01-02 | 007.50 |')"
+expect "indented line between cost rows -> cost UNAVAILABLE" indent-mid \
+  '[.cost.display, .net.display, (.net.value | tostring)] | join(" ")' "UNAVAILABLE UNKNOWN null"
+
+# A table header that continues a list item may render inside the list.
+printf '## Not covered\n%s\n\n## Agent cost per period\n\n- note\n%s\n' "$REV8" "$COST750" | raw header-in-list
+expect "table header continuing a list item -> cost UNAVAILABLE" header-in-list \
+  '[.cost.display, .net.display] | join(" ")' "UNAVAILABLE UNKNOWN"
+
+# Unrelated prose and block endings do not change a known result (0.50).
+printf 'Write `<!--` to open a comment.\n\n## Not covered\n%s\n\n## Agent cost per period\n%s\n' "$REV8" "$COST750" | raw inline-comment-text
+expect "inline code holding a comment opener keeps the result" inline-comment-text '.net.value' "0.50"
+printf '## Not covered\n%s\n- Statuses are known | unknown.\n\n## Agent cost per period\n%s\n' "$REV8" "$COST750" | raw list-pipe-after
+expect "a list item with a pipe directly after the table ends it" list-pipe-after '.net.value' "0.50"
+printf '## Not covered\n%s\n> known | unknown\n\n## Agent cost per period\n%s\n' "$REV8" "$COST750" | raw quote-pipe-after
+expect "a block quote with a pipe directly after the table ends it" quote-pipe-after '.net.value' "0.50"
+printf '## Not covered\n%s\n***\n\n## Agent cost per period\n%s\n' "$REV8" "$COST750" | raw rule-after
+expect "a thematic break directly after the table ends it" rule-after '.net.value' "0.50"
+
 # ── Decimals of any size subtract exactly ────────────────────────────────────
 # 1000000000000 - 7.50 = 999999999992.50
 doc big-int '| Field | Value |
