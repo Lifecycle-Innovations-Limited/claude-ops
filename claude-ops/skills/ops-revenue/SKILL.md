@@ -160,13 +160,12 @@ A project checkout may hold `.planning/evidence/BASELINE-<project>.md` with an
 agent cost and `net` (revenue minus cost) as JSON:
 
 ```bash
-jq -r '.projects[] | select(.path != null) | [.name, .path] | @tsv' \
-  "${CLAUDE_PLUGIN_ROOT}/scripts/registry.json" 2>/dev/null |
-while IFS=$'\t' read -r name path; do
-  [ -f "$path/.planning/evidence/BASELINE-$name.md" ] || continue
-  "${CLAUDE_PLUGIN_ROOT}/bin/ops-revenue-baseline" "$name" "$path"
-done
+"${CLAUDE_PLUGIN_ROOT}/bin/ops-revenue-baseline" --registry
 ```
+
+It resolves the registry with the shared registry helpers, so both registry
+shapes work and `~/` paths are expanded, and prints one entry per baseline file
+found in a registered checkout.
 
 Render each field's `display` as given. `PRIVATE`, `UNKNOWN` and `UNAVAILABLE`
 are never replaced by a number or by 0, `net` is `UNKNOWN` unless both sides are
@@ -234,7 +233,7 @@ REVENUE PIPELINE
 REVENUE MINUS AGENT COST (baseline files)
  PROJECT        REVENUE      AGENT COST (latest read)    NET
  ──────────────────────────────────────────────────────────────
- [project]      [display]    [display] ([read])          [display]
+ [project]      [display]    [display] ([read], when present)   [display]
 
 RUNWAY ESTIMATE
  Monthly burn (AWS):  $[X]

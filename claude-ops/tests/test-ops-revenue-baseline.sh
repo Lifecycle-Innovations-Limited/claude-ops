@@ -125,6 +125,132 @@ sed -i.bak '/^| Revenue /d' "$ROOT/.planning/evidence/BASELINE-no-rev.md"
 expect "no Revenue row -> revenue UNAVAILABLE" no-rev \
   '[.revenue.display, .revenue.reason, .net.display] | join(" / ")' "UNAVAILABLE / no Revenue row / UNKNOWN"
 
+# ── Hostile or ambiguous tables never yield a guessed number ─────────────────
+# raw <project>: writes stdin as the baseline file, byte for byte.
+raw() { cat >"$ROOT/.planning/evidence/BASELINE-$1.md"; }
+# doc <project> <revenue-section-body> <cost-section-body>
+doc() {
+  printf '## Not covered\n\n%s\n\n## Agent cost per period\n\n%s\n' "$2" "$3" | raw "$1"
+}
+REV8='| Field | Value |
+| :--- | ---: |
+| Revenue | 08 |'
+COST750='| Read (UTC) | Coverage | Agent cost |
+| --- | :---: | ---: |
+| 2030-01-01 | sample | 007.50 |'
+
+# Control with leading zeros and alignment colons: 8 - 7.50 = 0.50.
+doc lead0 "$REV8" "$COST750"
+expect "leading zeros: 08 - 007.50 = 0.50" lead0 '.net.value' "0.50"
+
+# A tab inside a cell must not shift columns: cost stays private, net UNKNOWN.
+doc tab-cell "$REV8" "$(printf '| Read (UTC) | Coverage | Agent cost |\n| --- | --- | --- |\n| 2030-01-01 | notes\t13 | Measured privately (restricted record) |')"
+expect "tab in a cell does not turn private cost into a number" tab-cell \
+  '[.cost.display, (.cost.value | tostring), .net.display, (.net.value | tostring)] | join(" ")' \
+  "PRIVATE null UNKNOWN null"
+
+# An escaped pipe is part of its cell: 8 - 7.50 = 0.50.
+doc esc-pipe "$REV8" '| Read (UTC) | Coverage | Agent cost |
+| --- | --- | --- |
+| 2030-01-01 | left\|right | 007.50 |'
+expect "escaped pipe stays inside its cell" esc-pipe '[.cost.value, .net.value] | join(" ")' "007.50 0.50"
+
+# A last row without a leading pipe is still the latest reading (UNKNOWN).
+doc bare-row "$REV8" "$COST750"'
+2030-01-02 | all | UNKNOWN |'
+expect "last row without outer pipe is the latest reading" bare-row \
+  '[.cost.display, .cost.read, .net.display, (.net.value | tostring)] | join(" ")' \
+  "UNKNOWN 2030-01-02 UNKNOWN null"
+
+# A separator row with invalid cells is not a table.
+doc bad-sep '| Field | Value |
+| : | - : - |
+| Revenue | 08 |' "$COST750"
+expect "invalid separator row -> revenue UNAVAILABLE, net UNKNOWN" bad-sep \
+  '[.revenue.display, .net.display] | join(" ")' "UNAVAILABLE UNKNOWN"
+
+# Two Agent cost columns: which one is meant is a guess.
+doc dup-col "$REV8" '| Read (UTC) | Agent cost | Agent cost |
+| --- | --- | --- |
+| 2030-01-01 | 29 | UNKNOWN |'
+expect "repeated Agent cost column -> cost UNAVAILABLE, net UNKNOWN" dup-col \
+  '[.cost.display, .net.display, (.net.value | tostring)] | join(" ")' "UNAVAILABLE UNKNOWN null"
+
+# A second Revenue row with an empty value still counts as a second row.
+doc dup-rev-blank '| Field | Value |
+| --- | --- |
+| Revenue | 08 |
+| Revenue |   |' "$COST750"
+expect "blank duplicate Revenue row -> revenue UNAVAILABLE" dup-rev-blank \
+  '[.revenue.display, .revenue.reason, .net.display] | join(" / ")' \
+  "UNAVAILABLE / more than one Revenue row / UNKNOWN"
+
+# A second table under the heading conflicts with the first.
+doc two-tables "$REV8"'
+
+| Field | Value |
+| --- | --- |
+| Revenue | UNKNOWN |' "$COST750"
+expect "second table under the heading -> revenue UNAVAILABLE" two-tables \
+  '[.revenue.display, .net.display] | join(" ")' "UNAVAILABLE UNKNOWN"
+
+# The heading appearing twice conflicts as well.
+printf '## Not covered\n\n%s\n\n## Not covered\n\n| Field | Value |\n| --- | --- |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\n%s\n' \
+  "$REV8" "$COST750" | raw two-headings
+expect "repeated heading -> revenue UNAVAILABLE" two-headings \
+  '[.revenue.display, .net.display] | join(" ")' "UNAVAILABLE UNKNOWN"
+
+# ── Decimals of any size subtract exactly ────────────────────────────────────
+# 1000000000000 - 7.50 = 999999999992.50
+doc big-int '| Field | Value |
+| --- | --- |
+| Revenue | 1000000000000 |' "$COST750"
+expect "13-digit revenue: 1000000000000 - 007.50 = 999999999992.50" big-int '.net.value' "999999999992.50"
+# 1.0000001 - 7.5000000 = -6.4999999
+doc long-frac '| Field | Value |
+| --- | --- |
+| Revenue | 1.0000001 |' "$COST750"
+expect "7 fraction digits: 1.0000001 - 007.50 = -6.4999999" long-frac '.net.value' "-6.4999999"
+# 30-digit integers: 10^29 - (10^29 - 1) = 1, beyond 64-bit integers.
+doc huge '| Field | Value |
+| --- | --- |
+| Revenue | 100000000000000000000000000000 |' '| Read (UTC) | Agent cost |
+| --- | --- |
+| 2030-01-01 | 99999999999999999999999999999 |'
+expect "30-digit operands subtract exactly" huge '.net.value' "1"
+
+# ── The read cell is printed only when it is a date, timestamp or range ──────
+doc read-canary "$REV8" '| Read (UTC) | Coverage | Agent cost |
+| --- | --- | --- |
+| Measured privately (fixture canary) | sample | UNKNOWN |'
+expect "free text in Read (UTC) is not printed" read-canary '(.cost.read | tostring)' "null"
+if run read-canary | grep -q 'fixture canary'; then
+  err "read cell text leaked" "output contains the canary"
+else
+  ok "read cell text appears nowhere in the output"
+fi
+doc read-range "$REV8" '| Read (UTC) | Coverage | Agent cost |
+| --- | --- | --- |
+| 2030-01-02 08:36:55 to 08:38 | sample | 3 |'
+expect "a time range in Read (UTC) is printed" read-range '.cost.read' "2030-01-02 08:36:55 to 08:38"
+
+# ── --registry reads both registry shapes end to end ─────────────────────────
+# Template shape (alias, paths[] with ~/) and GSD shape (name, path).
+RHOME="$ROOT/home"; RDATA="$ROOT/data"
+mkdir -p "$RHOME/Projects/app-one/.planning/evidence" "$ROOT/app-two/.planning/evidence" "$RDATA"
+# app-one: 9 - 4 = 5.   app-two: private cost -> UNKNOWN.
+printf '## Not covered\n\n| Field | Value |\n| --- | --- |\n| Revenue | 9 |\n\n## Agent cost per period\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 4 |\n' \
+  >"$RHOME/Projects/app-one/.planning/evidence/BASELINE-app-one.md"
+printf '## Not covered\n\n| Field | Value |\n| --- | --- |\n| Revenue | 9 |\n\n## Agent cost per period\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | Measured privately (restricted record) |\n' \
+  >"$ROOT/app-two/.planning/evidence/BASELINE-app-two.md"
+jq -n --arg p2 "$ROOT/app-two" '{projects: [
+  {alias: "one", paths: ["~/Projects/app-one"]},
+  {alias: "store", source: "shopify", type: "external"},
+  {name: "app-two", path: $p2}]}' >"$RDATA/registry.json"
+got="$(HOME="$RHOME" OPS_DATA_DIR="$RDATA" "$BIN" --registry | jq -c '[.[] | [.alias, .project, .net.display]]')"
+want='[["one","app-one","5"],["app-two","app-two","UNKNOWN"]]'
+[ "$got" = "$want" ] && ok "--registry reads alias/paths[] with ~/ and name/path" || err "--registry" "expected $want, got $got"
+
 # ── Arguments ────────────────────────────────────────────────────────────────
 rc=0; "$BIN" "../escape" "$ROOT" >/dev/null 2>&1 || rc=$?
 [ "$rc" -eq 64 ] && ok "path-like project name rejected (exit 64)" || err "bad name" "rc=$rc"
