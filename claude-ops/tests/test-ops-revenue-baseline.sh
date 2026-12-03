@@ -3,6 +3,10 @@
 # agent cost from a project baseline file without ever turning a private,
 # UNKNOWN or unavailable input into a number.
 #
+# The reader parses the file with the plugin's Markdown parser packages, so this
+# suite needs `npm ci` in the plugin directory. Without them every value would
+# be unavailable, and the first known-amount case fails.
+#
 # Fixtures are invented and written to a temp checkout. Expected values are
 # worked out by hand in the comments next to each case.
 set -euo pipefail
@@ -307,6 +311,75 @@ printf '## Not covered\n%s\n> known | unknown\n\n## Agent cost per period\n%s\n'
 expect "a block quote with a pipe directly after the table ends it" quote-pipe-after '.net.value' "0.50"
 printf '## Not covered\n%s\n***\n\n## Agent cost per period\n%s\n' "$REV8" "$COST750" | raw rule-after
 expect "a thematic break directly after the table ends it" rule-after '.net.value' "0.50"
+
+# ── Inputs where the rendered file states a different amount ─────────────────
+# Ten digits and a dot are not a list marker, so this line renders as the last
+# cost row. The latest cost is private; the older 007.50 must not be used.
+doc digit-row "$REV8" "$COST750"'
+1234567890. note | all | Measured privately (restricted record)'
+expect "pipe-free private last row is the latest reading" digit-row \
+  '[.cost.display, (.cost.value | tostring), .net.display, (.net.value | tostring)] | join(" ")' \
+  "PRIVATE null UNKNOWN null"
+
+# Three backticks followed by text with another backtick do not open a code
+# fence, so this line is the last cost row and its cost is UNKNOWN.
+doc tick-row "$REV8" "$COST750"'
+```a`b | all | UNKNOWN'
+expect "a line that only looks like a code fence is the latest reading" tick-row \
+  '[.cost.display, (.cost.value | tostring), .net.display] | join(" ")' "UNKNOWN null UNKNOWN"
+
+# Rev_enue renders literally; it is not Revenue.
+doc underscore-label '| Field | Value |
+| --- | --- |
+| Rev_enue | 08 |' "$COST750"
+expect "Rev_enue is not read as Revenue" underscore-label \
+  '[.revenue.display, .revenue.reason, (.net.value | tostring)] | join(" / ")' "UNAVAILABLE / no Revenue row / null"
+doc underscore-col "$REV8" '| Read (UTC) | Agent co_st |
+| --- | --- |
+| 2030-01-01 | 007.50 |'
+expect "Agent co_st is not read as Agent cost" underscore-col \
+  '[.cost.display, .net.display, (.net.value | tostring)] | join(" ")' "UNAVAILABLE UNKNOWN null"
+
+# A second heading that renders as Not covered, written with emphasis or code.
+for h in '## **Not covered**' '## `Not covered`' '## Not&#32;covered'; do
+  printf '## Not covered\n%s\n\n%s\n\n| Field | Value |\n| --- | --- |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n%s\n' \
+    "$REV8" "$h" "$COST750" | raw dup-heading
+  expect "duplicate heading written as '$h' -> revenue UNAVAILABLE" dup-heading \
+    '[.revenue.display, .net.display, (.net.value | tostring)] | join(" ")' "UNAVAILABLE UNKNOWN null"
+done
+# The same duplicate written as an underlined heading.
+printf '## Not covered\n%s\n\n**Not covered**\n---\n\n| Field | Value |\n| --- | --- |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n%s\n' \
+  "$REV8" "$COST750" | raw setext-heading
+expect "duplicate underlined heading -> revenue UNAVAILABLE" setext-heading \
+  '[.revenue.display, .net.display] | join(" ")' "UNAVAILABLE UNKNOWN"
+# The same duplicate separated by bare carriage returns.
+printf '## Not covered\n%s\n\ntext\r\r## Not covered\r\r| Field | Value |\r| --- | --- |\r| Revenue | UNKNOWN |\n\n## Agent cost per period\n%s\n' \
+  "$REV8" "$COST750" | raw bare-cr
+expect "duplicate heading behind bare carriage returns -> revenue UNAVAILABLE" bare-cr \
+  '[.revenue.display, .net.display, (.net.value | tostring)] | join(" ")' "UNAVAILABLE UNKNOWN null"
+
+# A value written with an entity or emphasis is not plain text: 08 is not read.
+for v in '&#48;8' '**08**' '0\8'; do
+  doc styled-value "$(printf '| Field | Value |\n| --- | --- |\n| Revenue | %s |' "$v")" "$COST750"
+  expect "Revenue value written as '$v' is not read" styled-value \
+    '[.revenue.display, .net.display, (.net.value | tostring)] | join(" ")' "UNAVAILABLE UNKNOWN null"
+done
+
+# An unrelated row label with an entity does not hide the result: 8 - 7.50 = 0.50.
+doc entity-row '| Field | Value |
+| --- | --- |
+| A &amp; B | 3 |
+| Revenue | 08 |' "$COST750"
+expect "an unrelated label with an entity keeps the result" entity-row '.net.value' "0.50"
+
+# A hyphen rule directly after the table ends it: 8 - 7.50 = 0.50.
+printf '## Not covered\n%s\n---\n\n## Agent cost per period\n%s\n---\n' "$REV8" "$COST750" | raw hyphen-rule
+expect "a hyphen rule directly after a table ends it" hyphen-rule '.net.value' "0.50"
+
+# Raw HTML makes every value in the file unavailable.
+printf '<div>\nnote\n</div>\n\n## Not covered\n%s\n\n## Agent cost per period\n%s\n' "$REV8" "$COST750" | raw raw-html
+expect "raw HTML -> revenue and cost both UNAVAILABLE" raw-html \
+  '[.revenue.display, .cost.display, .net.display] | join(" ")' "UNAVAILABLE UNAVAILABLE UNKNOWN"
 
 # ── Decimals of any size subtract exactly ────────────────────────────────────
 # 1000000000000 - 7.50 = 999999999992.50

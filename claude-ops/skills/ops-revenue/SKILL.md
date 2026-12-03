@@ -167,6 +167,11 @@ It resolves the registry with the shared registry helpers, so both registry
 shapes work and `~/` paths are expanded, and prints one entry per baseline file
 found in a registered checkout.
 
+The file is parsed as GitHub Flavored Markdown with the plugin's npm packages.
+If a field shows `UNAVAILABLE` with the reason "Markdown parser not installed",
+run `npm ci` in `${CLAUDE_PLUGIN_ROOT}` and read again; do not read the amounts
+from the file by hand.
+
 Render each field's `display` as given. `PRIVATE`, `UNKNOWN` and `UNAVAILABLE`
 are never replaced by a number or by 0, `net` is `UNKNOWN` unless both sides are
 known, and a private figure is never looked up or printed. Do not infer revenue
