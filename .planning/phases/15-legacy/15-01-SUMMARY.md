@@ -2,7 +2,7 @@
 
 **Status**: Shipped (backfilled)
 **Shipped via**: PR #129, merge commit `615100e4c02a4621bbd4cd179a0f4a2fdbadbcea`, merged 2026-04-16
-**Plan**: `.planning/phases/phase-15/15-01-PLAN.md`
+**Plan**: `.planning/phases/15-legacy/15-01-PLAN.md`
 
 ## What Shipped
 

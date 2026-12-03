@@ -6,39 +6,39 @@ Legacy phases 09 to 17 are shipped (see `phases/`). Current work:
 
 ### Phase 09: Legacy phase 09 (shipped)
 
-See `phases/phase-09/`.
+See `phases/09-legacy/`.
 
 ### Phase 10: Legacy phase 10 (shipped)
 
-See `phases/phase-10/`.
+See `phases/10-legacy/`.
 
 ### Phase 11: Legacy phase 11 (shipped)
 
-See `phases/phase-11/`.
+See `phases/11-legacy/`.
 
 ### Phase 12: Legacy phase 12 (shipped)
 
-See `phases/phase-12/`.
+See `phases/12-legacy/`.
 
 ### Phase 13: Legacy phase 13 (shipped)
 
-See `phases/phase-13/`.
+See `phases/13-legacy/`.
 
 ### Phase 14: Legacy phase 14 (shipped)
 
-See `phases/phase-14/`.
+See `phases/14-legacy/`.
 
 ### Phase 15: Legacy phase 15 (shipped)
 
-See `phases/phase-15/`.
+See `phases/15-legacy/`.
 
 ### Phase 16: Legacy phase 16 (shipped)
 
-See `phases/phase-16/`.
+See `phases/16-legacy/`.
 
 ### Phase 17: Legacy phase 17 (shipped)
 
-See `phases/phase-17/`.
+See `phases/17-legacy/`.
 
 ## M1: Profit steering across rules, skills and daemon
 
