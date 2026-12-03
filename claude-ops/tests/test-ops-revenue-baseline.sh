@@ -421,6 +421,12 @@ printf '<!-- a --><h2>Not covered</h2><!-- b -->\n\n## Not covered\n%s\n\n## Age
 expect "HTML plus comment fails the whole file" mixed-comment-html \
   '[.revenue.display, .cost.display, .net.display] | join(" ")' "UNAVAILABLE UNAVAILABLE UNKNOWN"
 
+# A malformed comment can close early in HTML. The following heading is raw HTML.
+printf '<!-- note --!><h2>Not covered</h2><!-- b -->\n\n## Not covered\n%s\n\n## Agent cost per period\n%s\n' \
+  "$REV8" "$COST750" | raw early-comment-close
+expect "alternate comment closer cannot hide raw HTML" early-comment-close \
+  '[.revenue.display, .cost.display, .net.display] | join(" ")' "UNAVAILABLE UNAVAILABLE UNKNOWN"
+
 # The Node entry point works through a symlink (including macOS /var -> /private).
 ln -s "$PLUGIN_ROOT/lib/revenue-baseline.mjs" "$ROOT/revenue-baseline-link.mjs"
 got="$(node "$ROOT/revenue-baseline-link.mjs" "$ROOT/.planning/evidence/BASELINE-zero-both.md" | jq -r '.net.value')"

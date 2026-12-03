@@ -39,7 +39,6 @@ import { fileURLToPath } from 'node:url';
 
 const NUMBER = /^[0-9]+(\.[0-9]+)?$/;
 const PRIVATE = /^Measured privately \(.+\)$/;
-const COMMENT = /<!--[\s\S]*?-->/g;
 // `| --- | :-: |`, `--- | ---`, also behind list or quote markers.
 const DELIMITER_LINE = /^[\s>*+\-\d.)]*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
 const PIPE_LED_LINE = /^\s*(?:(?:>|[*+-]|\d+[.)])\s*)*\|/;
@@ -99,6 +98,25 @@ export function validRead(text) {
   return `${endDate} ${end}` >= `${date} ${start}`;
 }
 
+// Check the original span without transforming it into new markup. A comment
+// ends at its first closing delimiter, and only whitespace may separate comments.
+function isCommentOnly(raw) {
+  const whitespace = /\s*/y;
+  let offset = 0;
+  while (true) {
+    whitespace.lastIndex = offset;
+    whitespace.exec(raw);
+    offset = whitespace.lastIndex;
+    if (offset === raw.length) return true;
+    if (!raw.startsWith('<!--', offset)) return false;
+    const start = offset + 4;
+    if (raw.startsWith('>', start) || raw.startsWith('->', start)) return false;
+    const end = raw.indexOf('-->', start);
+    if (end === -1 || raw.slice(start, end).includes('--!>')) return false;
+    offset = end + 3;
+  }
+}
+
 // Image alt attributes and HTML comments contribute no rendered label text.
 const labelText = (node, parser) => collapse(parser.toString(node, { includeHtml: false, includeImageAlt: false }));
 
@@ -127,7 +145,7 @@ function outline(markdown, parser) {
     } else if (node.type === 'html') {
       const { start, end } = node.position;
       const raw = markdown.slice(start.offset, end.offset);
-      if (raw.replace(COMMENT, '').trim() === '') inertSpans.push(node.position);
+      if (isCommentOnly(raw)) inertSpans.push(node.position);
       else problem ??= 'raw HTML in the file';
     }
     for (const child of node.children ?? []) visit(child, depth + 1);
