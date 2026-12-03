@@ -152,6 +152,27 @@ aws ce get-cost-forecast \
 cat "${CLAUDE_PLUGIN_ROOT}/scripts/registry.json" 2>/dev/null | jq '[.projects[] | {alias, name, stage: (.revenue_stage // .revenue.stage // "pre-revenue"), mrr: (.mrr // 0), source: (.source // "git"), type: (.type // "repo")}]'
 ```
 
+### Revenue minus agent cost per project (baseline file)
+
+A project checkout may hold `.planning/evidence/BASELINE-<project>.md` with an
+"Agent cost per period" table and a "Not covered" table that has a Revenue row.
+`bin/ops-revenue-baseline` reads it and returns revenue, the latest cumulative
+agent cost and `net` (revenue minus cost) as JSON:
+
+```bash
+jq -r '.projects[] | select(.path != null) | [.name, .path] | @tsv' \
+  "${CLAUDE_PLUGIN_ROOT}/scripts/registry.json" 2>/dev/null |
+while IFS=$'\t' read -r name path; do
+  [ -f "$path/.planning/evidence/BASELINE-$name.md" ] || continue
+  "${CLAUDE_PLUGIN_ROOT}/bin/ops-revenue-baseline" "$name" "$path"
+done
+```
+
+Render each field's `display` as given. `PRIVATE`, `UNKNOWN` and `UNAVAILABLE`
+are never replaced by a number or by 0, `net` is `UNKNOWN` unless both sides are
+known, and a private figure is never looked up or printed. Do not infer revenue
+and do not call a lower cost a saving.
+
 ### External project revenue (Shopify, custom SaaS)
 
 ```!
@@ -209,6 +230,11 @@ REVENUE PIPELINE
  ──────────────────────────────────────────────────────────────
  TOTAL MRR                                 $[X]
  TOTAL SHOPIFY GMV (30d)                   $[X]
+
+REVENUE MINUS AGENT COST (baseline files)
+ PROJECT        REVENUE      AGENT COST (latest read)    NET
+ ──────────────────────────────────────────────────────────────
+ [project]      [display]    [display] ([read])          [display]
 
 RUNWAY ESTIMATE
  Monthly burn (AWS):  $[X]

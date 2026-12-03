@@ -1,0 +1,219 @@
+#!/usr/bin/env bash
+# ops-revenue-baseline — revenue minus agent cost for one project, read from its
+# baseline file `.planning/evidence/BASELINE-<project>.md`.
+#
+# Usage:
+#   ops-revenue-baseline <project> [checkout-dir]   # checkout-dir defaults to .
+#
+# Output (stdout, JSON, exit 0):
+#   {"project","file",
+#    "revenue":{"status","display","value","reason"},
+#    "cost":   {"status","display","value","read","reason"},
+#    "net":    {"status","display","value","reason"}}
+#
+# Inputs:
+#   revenue — the `Revenue` row of the "## Not covered" table (columns Field, Value).
+#   cost    — the `Agent cost` cell of the last row of the "## Agent cost per period"
+#             table (columns include Read (UTC) and Agent cost). Rows are cumulative
+#             snapshots in read order, so the last row is the latest cumulative cost.
+#
+# Each input is exactly one of:
+#   known       — a plain decimal number (0 is a number, not missing)
+#   private     — `Measured privately (...)`: measured, withheld from this file
+#   unknown     — `UNKNOWN`: not measured
+#   unavailable — missing or unreadable file, missing or malformed table or row,
+#                 or a value in any other form
+# net = revenue - cost, exact decimal arithmetic, only when both are known;
+# otherwise net is UNKNOWN. Nothing is ever substituted with zero, inferred or
+# looked up elsewhere, and the output makes no savings claim.
+#
+# Exit 64 on bad arguments. Requires: bash, awk, jq.
+set -euo pipefail
+
+usage() {
+  sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//' >&2
+  exit 64
+}
+
+[ "$#" -ge 1 ] && [ "$#" -le 2 ] || usage
+case "$1" in -h | --help) usage ;; esac
+
+PROJECT="$1"
+CHECKOUT="${2:-.}"
+if ! [[ "$PROJECT" =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]]; then
+  echo "ops-revenue-baseline: invalid project name" >&2
+  exit 64
+fi
+FILE="${CHECKOUT%/}/.planning/evidence/BASELINE-${PROJECT}.md"
+
+# ── table_rows <file> <heading> ───────────────────────────────────────────────
+# Prints the first Markdown table under the exact `## <heading>` line, one row
+# per line, cells trimmed and joined by a tab. The separator row is dropped.
+# Prints `MALFORMED` (and nothing else) when the table is missing, has no
+# separator row after its header, or has a row whose cell count differs from
+# the header's.
+table_rows() {
+  awk -v heading="## $2" '
+    function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
+    { line = $0; sub(/[ \t\r]+$/, "", line) }
+    !insec && line == heading { insec = 1; next }
+    insec && /^##? / { insec = 0 }
+    !insec { if (intable) done = 1; next }
+    done { next }
+    /^[ \t]*\|/ {
+      intable = 1
+      body = trim(line); sub(/^\|/, "", body); sub(/\|$/, "", body)
+      n = split(body, cell, "|")
+      nrow++
+      if (nrow == 1) { ncols = n }
+      else if (n != ncols) { bad = 1 }
+      if (nrow == 2) {
+        if (body !~ /^[ \t:|-]+$/ || body !~ /-/) bad = 1
+        next
+      }
+      out = ""
+      for (i = 1; i <= n; i++) out = out (i > 1 ? "\t" : "") trim(cell[i])
+      rows[nrow] = out
+      next
+    }
+    intable { done = 1 }
+    END {
+      if (nrow < 2 || bad) { print "MALFORMED"; exit }
+      for (i = 1; i <= nrow; i++) if (i != 2) print rows[i]
+    }
+  ' "$1"
+}
+
+# ── col_index <header-line> <name> ────────────────────────────────────────────
+# 1-based index of the column named exactly <name>, or empty.
+col_index() {
+  awk -F'\t' -v name="$2" '{ for (i = 1; i <= NF; i++) if ($i == name) { print i; exit } }' <<<"$1"
+}
+
+# ── classify <cell> → sets C_STATUS, C_VALUE, C_REASON ────────────────────────
+classify() {
+  local v="$1"
+  C_VALUE=""
+  C_REASON=""
+  if [[ "$v" =~ ^([0-9]{1,12})(\.([0-9]{1,6}))?$ ]]; then
+    C_STATUS=known
+    C_VALUE="$v"
+  elif [[ "$v" =~ ^Measured\ privately\ \(.+\)$ ]]; then
+    C_STATUS=private
+  elif [ "$v" = "UNKNOWN" ]; then
+    C_STATUS=unknown
+  else
+    C_STATUS=unavailable
+    C_REASON="value is not a number, a private marker or UNKNOWN"
+  fi
+}
+
+# ── dec_sub <a> <b> ───────────────────────────────────────────────────────────
+# Exact a - b for non-negative decimals as matched by classify (≤12 integer and
+# ≤6 fraction digits, so the scaled integers fit in 64 bits).
+dec_sub() {
+  local a="$1" b="$2" ai af bi bf scale r sign="" ip fp
+  ai="${a%%.*}"; af=""; [[ "$a" == *.* ]] && af="${a#*.}"
+  bi="${b%%.*}"; bf=""; [[ "$b" == *.* ]] && bf="${b#*.}"
+  scale=$(( ${#af} > ${#bf} ? ${#af} : ${#bf} ))
+  while [ "${#af}" -lt "$scale" ]; do af="${af}0"; done
+  while [ "${#bf}" -lt "$scale" ]; do bf="${bf}0"; done
+  r=$(( 10#${ai}${af} - 10#${bi}${bf} ))
+  if [ "$r" -lt 0 ]; then sign="-"; r=$(( -r )); fi
+  if [ "$scale" -eq 0 ]; then
+    printf '%s%d' "$sign" "$r"
+    return
+  fi
+  ip=$(( r / 10**scale ))
+  fp=$(( r % 10**scale ))
+  printf '%s%d.%0*d' "$sign" "$ip" "$scale" "$fp"
+}
+
+display_for() {
+  case "$1" in
+    known) printf '%s' "$2" ;;
+    private) printf 'PRIVATE' ;;
+    unknown) printf 'UNKNOWN' ;;
+    *) printf 'UNAVAILABLE' ;;
+  esac
+}
+
+REV_STATUS=unavailable REV_VALUE="" REV_REASON=""
+COST_STATUS=unavailable COST_VALUE="" COST_REASON="" COST_READ=""
+
+if [ ! -f "$FILE" ]; then
+  REV_REASON="baseline file not found"
+  COST_REASON="baseline file not found"
+elif [ ! -r "$FILE" ]; then
+  REV_REASON="baseline file not readable"
+  COST_REASON="baseline file not readable"
+else
+  # Revenue: the single `Revenue` row of the Not covered table.
+  rows="$(table_rows "$FILE" "Not covered")"
+  if [ "$rows" = "MALFORMED" ]; then
+    REV_REASON="Not covered table missing or malformed"
+  else
+    header="$(head -n 1 <<<"$rows")"
+    fi_="$(col_index "$header" "Field")"
+    vi_="$(col_index "$header" "Value")"
+    if [ -z "$fi_" ] || [ -z "$vi_" ]; then
+      REV_REASON="Not covered table lacks Field or Value column"
+    else
+      matches="$(tail -n +2 <<<"$rows" | awk -F'\t' -v f="$fi_" -v v="$vi_" '$f == "Revenue" { print $v }')"
+      count=0
+      [ -n "$matches" ] && count="$(wc -l <<<"$matches" | tr -d ' ')"
+      if [ "$count" -eq 0 ]; then
+        REV_REASON="no Revenue row"
+      elif [ "$count" -gt 1 ]; then
+        REV_REASON="more than one Revenue row"
+      else
+        classify "$matches"
+        REV_STATUS="$C_STATUS" REV_VALUE="$C_VALUE" REV_REASON="$C_REASON"
+      fi
+    fi
+  fi
+
+  # Cost: the Agent cost cell of the latest (last) reading.
+  rows="$(table_rows "$FILE" "Agent cost per period")"
+  if [ "$rows" = "MALFORMED" ]; then
+    COST_REASON="Agent cost per period table missing or malformed"
+  else
+    header="$(head -n 1 <<<"$rows")"
+    ri_="$(col_index "$header" "Read (UTC)")"
+    ci_="$(col_index "$header" "Agent cost")"
+    last="$(tail -n +2 <<<"$rows" | tail -n 1)"
+    if [ -z "$ri_" ] || [ -z "$ci_" ]; then
+      COST_REASON="Agent cost per period table lacks Read (UTC) or Agent cost column"
+    elif [ -z "$last" ]; then
+      COST_REASON="no readings"
+    else
+      COST_READ="$(awk -F'\t' -v i="$ri_" '{ print $i }' <<<"$last")"
+      classify "$(awk -F'\t' -v i="$ci_" '{ print $i }' <<<"$last")"
+      COST_STATUS="$C_STATUS" COST_VALUE="$C_VALUE" COST_REASON="$C_REASON"
+    fi
+  fi
+fi
+
+if [ "$REV_STATUS" = known ] && [ "$COST_STATUS" = known ]; then
+  NET_STATUS=known
+  NET_VALUE="$(dec_sub "$REV_VALUE" "$COST_VALUE")"
+  NET_REASON=""
+else
+  NET_STATUS=unknown
+  NET_VALUE=""
+  NET_REASON="revenue $(display_for "$REV_STATUS" "$REV_VALUE"), cost $(display_for "$COST_STATUS" "$COST_VALUE")"
+fi
+
+jq -n \
+  --arg project "$PROJECT" --arg file "$FILE" \
+  --arg rs "$REV_STATUS" --arg rd "$(display_for "$REV_STATUS" "$REV_VALUE")" \
+  --arg rv "$REV_VALUE" --arg rr "$REV_REASON" \
+  --arg cs "$COST_STATUS" --arg cd "$(display_for "$COST_STATUS" "$COST_VALUE")" \
+  --arg cv "$COST_VALUE" --arg cr "$COST_REASON" --arg read "$COST_READ" \
+  --arg ns "$NET_STATUS" --arg nd "$(display_for "$NET_STATUS" "$NET_VALUE")" \
+  --arg nv "$NET_VALUE" --arg nr "$NET_REASON" \
+  'def opt: if . == "" then null else . end;
+   {project: $project, file: $file,
+    revenue: {status: $rs, display: $rd, value: ($rv | opt), reason: ($rr | opt)},
+    cost: {status: $cs, display: $cd, value: ($cv | opt), read: ($read | opt), reason: ($cr | opt)},
+    net: {status: $ns, display: $nd, value: ($nv | opt), reason: ($nr | opt)}}'
