@@ -9,4 +9,6 @@ a=$(bash "$H" SubagentStart); b=$(bash "$H" SubagentStart)
 [[ "$(bash "$H" | jq -r .hookSpecificOutput.hookEventName)" == SessionStart ]] && ok "default is SessionStart" || bad "default"
 set +e; out=$(bash "$H" NotAnEvent 2>/dev/null); rc=$?; set -e
 [[ $rc -eq 64 && -z "$out" ]] && ok "wrong event rejected with no output" || bad "wrong event rc=$rc out=$out"
+set +e; out=$(bash "$H" "" 2>/dev/null); rc=$?; set -e
+[[ $rc -eq 64 && -z "$out" ]] && ok "empty event rejected with no output" || bad "empty event rc=$rc out=$out"
 exit $fail
