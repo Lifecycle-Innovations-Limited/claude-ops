@@ -200,6 +200,45 @@ printf '## Not covered\n\n%s\n\n## Not covered\n\n| Field | Value |\n| --- | ---
 expect "repeated heading -> revenue UNAVAILABLE" two-headings \
   '[.revenue.display, .net.display] | join(" ")' "UNAVAILABLE UNKNOWN"
 
+# ── Only rendered Markdown counts ────────────────────────────────────────────
+# The Not covered section exists only inside an HTML comment: no revenue stated.
+printf '<!--\n## Not covered\n%s\n\n-->\n\n## Agent cost per period\n%s\n' "$REV8" "$COST750" | raw in-comment
+expect "section inside an HTML comment is not read" in-comment \
+  '[.revenue.display, .cost.value, .net.display, (.net.value | tostring)] | join(" ")' "UNAVAILABLE 007.50 UNKNOWN null"
+
+# The same inside a fenced code block.
+printf '```markdown\n## Not covered\n%s\n\n```\n\n## Agent cost per period\n%s\n' "$REV8" "$COST750" | raw in-fence
+expect "section inside a code fence is not read" in-fence \
+  '[.revenue.display, .net.display] | join(" ")' "UNAVAILABLE UNKNOWN"
+
+# A real heading whose table is an indented code sample.
+printf '## Not covered\n\n    | Field | Value |\n    | :--- | ---: |\n    | Revenue | 08 |\n\n## Agent cost per period\n%s\n' "$COST750" | raw indented
+expect "indented code under the heading is not a table" indented \
+  '[.revenue.display, .net.display] | join(" ")' "UNAVAILABLE UNKNOWN"
+
+# The heading repeated with different spacing is still a repeat.
+printf '## Not covered\n%s\n\n##  Not covered\n\n| Field | Value |\n| --- | --- |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n%s\n' \
+  "$REV8" "$COST750" | raw respaced-heading
+expect "heading repeated with extra spaces -> revenue UNAVAILABLE" respaced-heading \
+  '[.revenue.display, .net.display] | join(" ")' "UNAVAILABLE UNKNOWN"
+
+# Prose that merely contains a pipe is not a table: 8 - 7.50 = 0.50 each time.
+printf '## Not covered\nStatuses are known | unknown.\n\n%s\n\n## Agent cost per period\n%s\n' "$REV8" "$COST750" | raw prose-before
+expect "prose with a pipe before the table keeps the result" prose-before '.net.value' "0.50"
+printf '## Not covered\n%s\n\nSee `known | unknown`.\n\n## Agent cost per period\n%s\n' "$REV8" "$COST750" | raw prose-after
+expect "prose with a pipe after the table keeps the result" prose-after '.net.value' "0.50"
+printf '## Not covered\n%s\n- Note: invented readings.\n\n## Agent cost per period\n%s\n' "$REV8" "$COST750" | raw list-after
+expect "a list directly after the table ends it" list-after '.net.value' "0.50"
+
+# A comment between table rows could hide the latest reading: cost is not guessed.
+doc comment-row "$REV8" '| Read (UTC) | Agent cost |
+| --- | --- |
+| 2030-01-01 | 5 |
+<!-- | 2030-01-02 | UNKNOWN | -->
+| 2030-01-03 | 7 |'
+expect "comment inside the cost table -> cost UNAVAILABLE, net UNKNOWN" comment-row \
+  '[.cost.display, .net.display, (.net.value | tostring)] | join(" ")' "UNAVAILABLE UNKNOWN null"
+
 # ── Decimals of any size subtract exactly ────────────────────────────────────
 # 1000000000000 - 7.50 = 999999999992.50
 doc big-int '| Field | Value |
@@ -234,6 +273,19 @@ doc read-range "$REV8" '| Read (UTC) | Coverage | Agent cost |
 | 2030-01-02 08:36:55 to 08:38 | sample | 3 |'
 expect "a time range in Read (UTC) is printed" read-range '.cost.read' "2030-01-02 08:36:55 to 08:38"
 
+# read_of <cell>: cost.read for a one-row cost table whose Read (UTC) is <cell>.
+read_of() {
+  doc read-check "$REV8" "$(printf '| Read (UTC) | Agent cost |\n| --- | --- |\n| %s | 3 |' "$1")"
+  run read-check | jq -r '.cost.read | tostring'
+}
+check_read() { local got; got="$(read_of "$2")"; [ "$got" = "$3" ] && ok "$1" || err "$1" "expected '$3', got '$got'"; }
+check_read "month 99 and hour 88 are not a timestamp" "2030-99-99 88:77" "null"
+check_read "30 February is not a date" "2030-02-30" "null"
+check_read "29 February exists in a leap year" "2028-02-29" "2028-02-29"
+check_read "29 February does not exist in 2030" "2030-02-29" "null"
+check_read "a range that ends before it starts is dropped" "2030-01-02 09:00 to 08:00" "null"
+check_read "a range across dates is printed" "2030-01-02 23:00 to 2030-01-03 01:00" "2030-01-02 23:00 to 2030-01-03 01:00"
+
 # ── --registry reads both registry shapes end to end ─────────────────────────
 # Template shape (alias, paths[] with ~/) and GSD shape (name, path).
 RHOME="$ROOT/home"; RDATA="$ROOT/data"
@@ -250,6 +302,17 @@ jq -n --arg p2 "$ROOT/app-two" '{projects: [
 got="$(HOME="$RHOME" OPS_DATA_DIR="$RDATA" "$BIN" --registry | jq -c '[.[] | [.alias, .project, .net.display]]')"
 want='[["one","app-one","5"],["app-two","app-two","UNKNOWN"]]'
 [ "$got" = "$want" ] && ok "--registry reads alias/paths[] with ~/ and name/path" || err "--registry" "expected $want, got $got"
+
+# The output names the file by its path inside the checkout, not an absolute path.
+got="$(HOME="$RHOME" OPS_DATA_DIR="$RDATA" "$BIN" --registry | jq -r '.[0].file')"
+[ "$got" = ".planning/evidence/BASELINE-app-one.md" ] && ok "file is the path inside the checkout" || err "file path" "got $got"
+
+# One registered path with a line break in it: its second line names app-two,
+# which is not registered. Nothing may be returned.
+jq -n --arg p "$ROOT/absent
+$ROOT/app-two" '{projects: [{alias: "broken", paths: [$p]}]}' >"$RDATA/registry.json"
+got="$(HOME="$RHOME" OPS_DATA_DIR="$RDATA" "$BIN" --registry | jq -c '.')"
+[ "$got" = "[]" ] && ok "a path with a line break does not read another checkout" || err "newline path" "got $got"
 
 # ── Arguments ────────────────────────────────────────────────────────────────
 rc=0; "$BIN" "../escape" "$ROOT" >/dev/null 2>&1 || rc=$?

@@ -25,14 +25,17 @@
 #   unknown     — `UNKNOWN`: not measured
 #   unavailable — missing or unreadable file, or a table that cannot be read
 #                 without guessing: heading missing or repeated, no table or more
-#                 than one under the heading, an invalid separator row, a row whose
-#                 cell count differs from the header's, a missing or repeated
-#                 column, no or several Revenue rows, or a value in any other form
+#                 than one under the heading, a row whose cell count differs from
+#                 the header's, a missing or repeated column, no or several
+#                 Revenue rows, or a value in any other form
+# Only rendered Markdown counts: headings and tables inside HTML comments, fenced
+# code or indented code are ignored, and a table is a header line followed by a
+# delimiter row, so prose that merely contains a pipe is not a table.
 # net = revenue - cost, exact decimal arithmetic, only when both are known;
 # otherwise net is UNKNOWN. Nothing is ever substituted with zero, inferred or
 # looked up elsewhere, and the output makes no savings claim. `cost.read` is
-# printed only when it is a date, a timestamp or a time range; any other text in
-# that cell is dropped.
+# printed only when it is a real date, timestamp or time range; any other text in
+# that cell is dropped. `file` is the path inside the checkout.
 #
 # Exit 64 on bad arguments. Requires: bash, awk, jq.
 set -euo pipefail
@@ -52,7 +55,7 @@ usage() {
 # or, when the table cannot be read without guessing:  BAD, <reason>
 # Rows may omit the outer pipes; `\|` is a literal pipe inside a cell.
 table_query() {
-  awk -v heading="## $2" -v mode="$3" -v c1="$4" -v c2="$5" -v key="${6:-}" '
+  awk -v heading="$2" -v mode="$3" -v c1="$4" -v c2="$5" -v key="${6:-}" '
     function trim(s) { gsub(/^[ \t]+|[ \t]+$/, "", s); return s }
     function has_pipe(s) { gsub(/\\\|/, "", s); return index(s, "|") > 0 }
     function split_row(s, cells,    i, c, n, cur, len, lastpipe) {
@@ -67,47 +70,127 @@ table_query() {
       if (!lastpipe) cells[++n] = trim(cur)
       return n
     }
+    # Number of cells when s is a delimiter row of at least two columns, else 0.
+    function delim_cells(s,    n, i) {
+      if (!has_pipe(s)) return 0
+      delete dc
+      n = split_row(s, dc)
+      if (n < 2) return 0
+      for (i = 1; i <= n; i++) if (dc[i] !~ /^:?-+:?$/) return 0
+      return n
+    }
+    # Heading text without its markers, inner whitespace collapsed.
+    function heading_text(s) {
+      s = trim(s); sub(/^#+/, "", s); s = trim(s)
+      sub(/[ \t]+#+$/, "", s); if (s ~ /^#+$/) s = ""
+      gsub(/[ \t]+/, " ", s)
+      return s
+    }
+    # Drops HTML comments, which may span lines.
+    function strip_comments(s,    out, p) {
+      out = ""
+      while (1) {
+        if (incomment) {
+          p = index(s, "-->")
+          if (!p) return out
+          s = substr(s, p + 3); incomment = 0
+        }
+        p = index(s, "<!--")
+        if (!p) return out s
+        out = out substr(s, 1, p - 1); s = substr(s, p + 4); incomment = 1
+      }
+    }
     function fail(reason) { if (bad == "") bad = reason }
+    # A line that is not table content: it ends an open table.
+    function block() { intable = 0; prev = "" }
+    function seen_heading(text) {
+      block()
+      if (text == heading) {
+        sections++
+        if (sections > 1) fail("heading appears more than once")
+        insec = (sections == 1)
+      } else insec = 0
+    }
     function col(name,    i, found, hits) {
       hits = 0; found = 0
       for (i = 1; i <= ncols; i++) if (hdr[i] == name) { hits++; found = i }
       if (hits != 1) { fail("column " name " missing or repeated"); return 0 }
       return found
     }
-    { line = $0; sub(/\r$/, "", line); sub(/[ \t]+$/, "", line) }
-    line == heading {
-      sections++
-      if (sections > 1) fail("heading appears more than once")
-      insec = (sections == 1)
-      next
-    }
-    line ~ /^#+[ \t]/ { if (insec && state == 1) state = 2; insec = 0; next }
-    !insec { next }
-    state == 0 {
-      if (!has_pipe(line)) next
-      ncols = split_row(line, hdr); state = 1; needsep = 1
-      next
-    }
-    state == 1 {
-      if (line == "") { state = 2; next }
-      delete cells
-      n = split_row(line, cells)
-      if (needsep) {
-        needsep = 0; sepok = (n == ncols)
-        for (i = 1; i <= n; i++) if (cells[i] !~ /^:?-+:?$/) sepok = 0
-        if (!sepok) fail("no valid separator row")
+    {
+      line = $0; sub(/\r$/, "", line)
+
+      # Fenced code is not rendered as headings or tables.
+      if (infence) {
+        t = line; sub(/^ ? ? ?/, "", t); sub(/[ \t]+$/, "", t)
+        u = t
+        if (fencech == "~") gsub(/~/, "", u); else gsub(/`/, "", u)
+        if (u == "" && length(t) >= fencelen) infence = 0
+        block(); next
+      }
+      if (incomment || index(line, "<!--")) {
+        # A comment touching an open table could hide a row: do not guess.
+        if (insec && intable) fail("comment inside table")
+        line = strip_comments(line)
+      }
+      sub(/[ \t]+$/, "", line)
+      if (line ~ /^ ? ? ?(```|~~~)/) {
+        t = line; sub(/^ */, "", t)
+        fencech = substr(t, 1, 1); fencelen = 0
+        while (substr(t, fencelen + 1, 1) == fencech) fencelen++
+        infence = 1; block(); next
+      }
+
+      # ATX headings of any level; the wanted heading text must appear once.
+      if (line ~ /^ ? ? ?#+[ \t]/ || line ~ /^ ? ? ?#+$/) {
+        t = line; sub(/^ */, "", t); lvl = 0
+        while (substr(t, lvl + 1, 1) == "#") lvl++
+        if (lvl <= 6) { seen_heading(heading_text(line)); next }
+      }
+      # Setext headings: a text line underlined with = or -.
+      if (prev != "" && !intable && line ~ /^ ? ? ?(=+|-+)$/) {
+        if (heading_text(prev) == heading) fail("heading form not supported")
+        block(); insec = 0; next
+      }
+
+      if (line == "") { block(); next }
+      # Indented code is not a table row.
+      if (line ~ /^(    |\t)/) {
+        if (insec && intable && has_pipe(line)) fail("unclear line directly after table")
+        block(); next
+      }
+      if (!insec) { prev = line; next }
+
+      if (intable) {
+        # A list item or block quote ends the table.
+        if (line ~ /^ ? ? ?([-*+]|[0-9]+[.)])[ \t]/ || line ~ /^ ? ? ?>/) {
+          if (has_pipe(line)) fail("unclear line directly after table")
+          block(); next
+        }
+        delete cells
+        n = split_row(line, cells)
+        if (n != ncols) fail("row cell count differs from header")
+        if (tables == 1) { nd++; for (i = 1; i <= n; i++) data[nd, i] = cells[i] }
         next
       }
-      if (n != ncols) fail("row cell count differs from header")
-      nd++
-      for (i = 1; i <= n; i++) data[nd, i] = cells[i]
-      next
+
+      # A table is a header line followed by a delimiter row with the same
+      # number of cells. Prose that merely contains a pipe is not a table.
+      n = delim_cells(line)
+      if (n && prev != "") {
+        delete hc
+        if (split_row(prev, hc) == n) {
+          tables++
+          if (tables > 1) fail("more than one table under heading")
+          else { ncols = n; for (i = 1; i <= n; i++) hdr[i] = hc[i] }
+          intable = 1; prev = ""; next
+        }
+      }
+      prev = line
     }
-    state == 2 && has_pipe(line) { fail("more than one table under heading") }
     END {
       if (sections == 0) fail("section not found")
-      else if (state == 0) fail("table not found")
-      else if (needsep) fail("no valid separator row")
+      else if (tables == 0) fail("table not found")
       if (bad == "") { a = col(c1); b = col(c2) }
       if (bad != "") { print "BAD"; print bad; exit }
       print "OK"
@@ -126,7 +209,54 @@ table_query() {
 # ── classify <cell> → sets C_STATUS, C_VALUE, C_REASON ────────────────────────
 NUMBER_RE='^[0-9]+(\.[0-9]+)?$'
 PRIVATE_RE='^Measured privately \(.+\)$'
-READ_RE='^[0-9]{4}-[0-9]{2}-[0-9]{2}( [0-9]{2}:[0-9]{2}(:[0-9]{2})?)?( to ([0-9]{4}-[0-9]{2}-[0-9]{2} )?[0-9]{2}:[0-9]{2}(:[0-9]{2})?)?$'
+DATE_RE='^([0-9]{4})-([0-9]{2})-([0-9]{2})$'
+TIME_RE='^([0-9]{2}):([0-9]{2})(:([0-9]{2}))?$'
+
+# valid_date <YYYY-MM-DD>: a real calendar date.
+valid_date() {
+  local y m d dim
+  [[ "$1" =~ $DATE_RE ]] || return 1
+  y=$((10#${BASH_REMATCH[1]})); m=$((10#${BASH_REMATCH[2]})); d=$((10#${BASH_REMATCH[3]}))
+  [ "$m" -ge 1 ] && [ "$m" -le 12 ] || return 1
+  case "$m" in
+    4 | 6 | 9 | 11) dim=30 ;;
+    2) if [ $((y % 4)) -eq 0 ] && { [ $((y % 100)) -ne 0 ] || [ $((y % 400)) -eq 0 ]; }; then dim=29; else dim=28; fi ;;
+    *) dim=31 ;;
+  esac
+  [ "$d" -ge 1 ] && [ "$d" -le "$dim" ]
+}
+
+# valid_time <HH:MM[:SS]>: sets T_NORM to HH:MM:SS.
+valid_time() {
+  local sec
+  [[ "$1" =~ $TIME_RE ]] || return 1
+  sec="${BASH_REMATCH[4]:-00}"
+  [ "$((10#${BASH_REMATCH[1]}))" -le 23 ] && [ "$((10#${BASH_REMATCH[2]}))" -le 59 ] && [ "$((10#$sec))" -le 59 ] || return 1
+  T_NORM="${BASH_REMATCH[1]}:${BASH_REMATCH[2]}:$sec"
+}
+
+# valid_read <cell>: a date, `date time`, or `date time to [date] time` whose
+# parts are real and whose end is not before its start.
+valid_read() {
+  local v="$1" left right d1 t1 d2 t2 n1
+  if [[ "$v" == *" to "* ]]; then
+    left="${v%% to *}"; right="${v#* to }"
+    [[ "$left" == *" "* ]] || return 1
+    d1="${left%% *}"; t1="${left#* }"
+    if [[ "$right" == *" "* ]]; then d2="${right%% *}"; t2="${right#* }"; else d2="$d1"; t2="$right"; fi
+    valid_date "$d1" && valid_date "$d2" && valid_time "$t1" || return 1
+    n1="$T_NORM"
+    valid_time "$t2" || return 1
+    [[ "$d2 $T_NORM" < "$d1 $n1" ]] && return 1
+    return 0
+  fi
+  if [[ "$v" == *" "* ]]; then
+    valid_date "${v%% *}" && valid_time "${v#* }"
+  else
+    valid_date "$v"
+  fi
+}
+
 classify() {
   local v="$1"
   C_VALUE=""
@@ -183,7 +313,8 @@ display_for() {
 
 # ── read_baseline <project> <checkout-dir> [alias] → JSON on stdout ───────────
 read_baseline() {
-  local project="$1" file="${2%/}/.planning/evidence/BASELINE-$1.md" alias="${3:-}"
+  local project="$1" rel=".planning/evidence/BASELINE-$1.md" alias="${3:-}"
+  local file="${2%/}/$rel"
   local rev_status=unavailable rev_value="" rev_reason=""
   local cost_status=unavailable cost_value="" cost_reason="" cost_read=""
   local net_status net_value="" net_reason="" tag n v r
@@ -222,7 +353,7 @@ read_baseline() {
     elif [ "$n" = 0 ]; then
       cost_reason="no readings"
     else
-      [[ "$r" =~ $READ_RE ]] && cost_read="$r"
+      if valid_read "$r"; then cost_read="$r"; fi
       classify "$v"
       cost_status="$C_STATUS" cost_value="$C_VALUE" cost_reason="$C_REASON"
     fi
@@ -237,7 +368,7 @@ read_baseline() {
   fi
 
   jq -n \
-    --arg project "$project" --arg file "$file" --arg alias "$alias" \
+    --arg project "$project" --arg file "$rel" --arg alias "$alias" \
     --arg rs "$rev_status" --arg rd "$(display_for "$rev_status" "$rev_value")" \
     --arg rv "$rev_value" --arg rr "$rev_reason" \
     --arg cs "$cost_status" --arg cd "$(display_for "$cost_status" "$cost_value")" \
@@ -269,6 +400,8 @@ registry_mode() {
   count="$(jq '.projects | length' "$REGISTRY")"
   for ((i = 0; i < count; i++)); do
     alias="$(ops_registry_alias "$REGISTRY" "$i")"
+    # A path with a line break is skipped: read line by line it would name
+    # a different directory than the one registered.
     while IFS= read -r path; do
       [ -n "$path" ] || continue
       path="${path/#\~/$HOME}"
@@ -278,7 +411,8 @@ registry_mode() {
         [[ "$name" =~ $PROJECT_RE ]] || continue
         read_baseline "$name" "$path" "$alias"
       done
-    done < <(ops_registry_paths "$REGISTRY" "$i" | jq -r '.[]?' 2>/dev/null)
+    done < <(ops_registry_paths "$REGISTRY" "$i" |
+      jq -r '.[]? | select(type == "string" and (test("[\\n\\r]") | not))' 2>/dev/null)
   done | jq -s '.'
 }
 
