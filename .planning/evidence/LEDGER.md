@@ -17,6 +17,10 @@ One line per milestone. Evidence entries are append-only; verdicts update in pla
 | 2026-12-02 | public signal | E1 | 565 stars, 64 forks, 1 watcher, 3 open issues | GitHub repo API, read 2026-12-02 |
 | 2026-12-02 | public signal | E1 | Non-fleet commit authors: 6 logins (hypehouseagency 13 commits, viktor958 3, ringo380 2, wuzX56 1, nickvelten 1, TogithaNisal 1); any link between them and the company is UNKNOWN | GitHub contributors API |
 | 2026-12-02 | public signal | UNKNOWN | Installs and clones: not readable (traffic API returns 403 for this integration) | GitHub traffic API |
+| 2026-12-03 | public signal | E1 | 565 stars, 64 forks, 1 watcher, 0 open issues | GitHub repo API and issue list, read 2026-12-03 11:15 UTC |
+| 2026-12-03 | public signal | E1 | Six observed contributor logins outside the fleet accounts (hypehouseagency, viktor958, ringo380, wuzX56, nickvelten, TogithaNisal); affiliation UNKNOWN; no verified outside-contributor count | GitHub contributors API, read 2026-12-03 11:15 UTC |
+| 2026-12-03 | public signal | UNKNOWN | Clones: UNKNOWN (traffic API 403) | GitHub traffic API, read 2026-12-03 11:15 UTC |
+| 2026-12-03 | public signal | UNKNOWN | Installs: UNKNOWN (no installation measurement available) | n/a |
 
 ### Gate notes
 
