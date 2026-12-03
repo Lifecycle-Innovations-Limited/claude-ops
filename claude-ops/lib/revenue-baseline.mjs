@@ -30,20 +30,18 @@
  * render. Where a rendering could still be read two ways, the reader does not
  * choose. A wanted heading or table nested in a list or quote, a row whose cell
  * count differs from the header's, and a value cell that is not plain text make
- * that value unavailable. Raw HTML other than a comment, and a line shaped like
- * a table row that is not part of a table (outside code and comments), make
- * every value in the file unavailable.
+ * that value unavailable. Raw HTML other than a comment, and a table-shaped
+ * line that is not part of a table (outside code and comments), make every
+ * value in the file unavailable.
  */
-import { readFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
+import { readFileSync, realpathSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const NUMBER = /^[0-9]+(\.[0-9]+)?$/;
 const PRIVATE = /^Measured privately \(.+\)$/;
-const HTML_COMMENT = /^<!--[\s\S]*?-->$/;
+const COMMENT = /<!--[\s\S]*?-->/g;
 // `| --- | :-: |`, `--- | ---`, also behind list or quote markers.
 const DELIMITER_LINE = /^[\s>*+\-\d.)]*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
-
-// A line whose first character after list or quote markers is a pipe.
 const PIPE_LED_LINE = /^\s*(?:(?:>|[*+-]|\d+[.)])\s*)*\|/;
 
 const collapse = (text) => text.replace(/\s+/g, ' ').trim();
@@ -101,6 +99,9 @@ export function validRead(text) {
   return `${endDate} ${end}` >= `${date} ${start}`;
 }
 
+// Image alt attributes and HTML comments contribute no rendered label text.
+const labelText = (node, parser) => collapse(parser.toString(node, { includeHtml: false, includeImageAlt: false }));
+
 /**
  * Headings and tables in document order, as rendered.
  * `parser` is { fromMarkdown, gfmTable, gfmTableFromMarkdown, toString }.
@@ -112,36 +113,47 @@ function outline(markdown, parser) {
   });
   const headings = [];
   const tables = [];
-  // Lines that are part of a table, and lines inside code or a comment.
   const tableLines = new Set();
-  const inertLines = new Set();
-  const mark = (set, node) => {
-    for (let line = node.position.start.line; line <= node.position.end.line; line++) set.add(line);
-  };
+  const inertSpans = [];
   let problem = null;
   const visit = (node, depth) => {
-    if (node.type === 'code') mark(inertLines, node);
-    if (node.type === 'html' && HTML_COMMENT.test(node.value.trim())) mark(inertLines, node);
-    if (node.type === 'heading') {
-      headings.push({ text: collapse(parser.toString(node)), depth });
+    if (node.type === 'code') {
+      inertSpans.push(node.position);
+    } else if (node.type === 'heading') {
+      headings.push({ text: labelText(node, parser), depth });
     } else if (node.type === 'table') {
-      mark(tableLines, node);
+      for (let line = node.position.start.line; line <= node.position.end.line; line++) tableLines.add(line);
       tables.push({ heading: headings.length - 1, depth, rows: node.children });
-      for (const row of node.children) for (const cell of row.children) visit(cell, depth + 2);
-      return;
-    } else if (node.type === 'html' && !HTML_COMMENT.test(node.value.trim())) {
-      problem ??= 'raw HTML in the file';
+    } else if (node.type === 'html') {
+      const { start, end } = node.position;
+      const raw = markdown.slice(start.offset, end.offset);
+      if (raw.replace(COMMENT, '').trim() === '') inertSpans.push(node.position);
+      else problem ??= 'raw HTML in the file';
     }
     for (const child of node.children ?? []) visit(child, depth + 1);
   };
   visit(tree, 0);
-  // A line that looks like part of a table but was not parsed into one could be
-  // read as a row by a person or by another renderer.
-  markdown.split(/\r\n|\n|\r/).forEach((line, index) => {
-    if (tableLines.has(index + 1) || inertLines.has(index + 1)) return;
-    const delimiter = line.includes('-') && line.includes('|') && DELIMITER_LINE.test(line);
-    if (delimiter || PIPE_LED_LINE.test(line)) problem ??= 'line shaped like a table row outside a table';
-  });
+
+  // Mask only parsed code and comment spans. Keep line breaks and source offsets
+  // so a comment beside a table-shaped line cannot hide the rest of that line.
+  let offset = 0;
+  const visible = [];
+  for (const { start, end } of inertSpans) {
+    visible.push(
+      markdown.slice(offset, start.offset),
+      markdown.slice(start.offset, end.offset).replace(/[^\r\n]/g, ' '),
+    );
+    offset = end.offset;
+  }
+  visible.push(markdown.slice(offset));
+  visible
+    .join('')
+    .split(/\r\n|\n|\r/)
+    .forEach((line, index) => {
+      if (tableLines.has(index + 1)) return;
+      const delimiter = line.includes('-') && line.includes('|') && DELIMITER_LINE.test(line);
+      if (delimiter || PIPE_LED_LINE.test(line)) problem ??= 'line shaped like a table row outside a table';
+    });
   return { headings, tables, problem };
 }
 
@@ -162,9 +174,9 @@ function tableUnder({ headings, tables }, title) {
 }
 
 export function readBaseline(markdown, parser) {
-  const text = (cell) => collapse(parser.toString(cell));
+  const text = (cell) => collapse(parser.toString(cell, { includeHtml: false }));
   const column = (table, name) => {
-    const header = table.rows[0].children.map(text);
+    const header = table.rows[0].children.map((cell) => labelText(cell, parser));
     const hits = header.filter((cell) => cell.toLowerCase() === name.toLowerCase());
     return hits.length === 1 && hits[0] === name ? header.indexOf(name) : -1;
   };
@@ -199,11 +211,11 @@ export function readBaseline(markdown, parser) {
     const valueColumn = column(notCovered.table, 'Value');
     const rows = notCovered.table.rows
       .slice(1)
-      .filter((row) => row.children[field] && text(row.children[field]).toLowerCase() === 'revenue');
+      .filter((row) => row.children[field] && labelText(row.children[field], parser).toLowerCase() === 'revenue');
     if (field < 0 || valueColumn < 0) revenue = unavailable('Not covered table: column missing or repeated');
     else if (rows.length === 0) revenue = unavailable('no Revenue row');
     else if (rows.length > 1) revenue = unavailable('more than one Revenue row');
-    else if (text(rows[0].children[field]) !== 'Revenue')
+    else if (labelText(rows[0].children[field], parser) !== 'Revenue')
       revenue = unavailable('Revenue row label in another letter case');
     else {
       const cell = value(rows[0].children[valueColumn]);
@@ -291,7 +303,8 @@ async function main(file) {
   }
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+const invokedPath = process.argv[1];
+if (invokedPath && realpathSync(invokedPath) === realpathSync(fileURLToPath(import.meta.url))) {
   if (process.argv.length !== 3) {
     console.error('usage: revenue-baseline.mjs <baseline-file>');
     process.exit(64);

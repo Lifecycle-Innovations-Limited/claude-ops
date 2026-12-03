@@ -381,6 +381,51 @@ printf '<div>\nnote\n</div>\n\n## Not covered\n%s\n\n## Agent cost per period\n%
 expect "raw HTML -> revenue and cost both UNAVAILABLE" raw-html \
   '[.revenue.display, .cost.display, .net.display] | join(" ")' "UNAVAILABLE UNAVAILABLE UNKNOWN"
 
+# ── Rendered labels exclude HTML comments and images ─────────────────────────
+# A duplicate Revenue label split by a comment is still rendered as Revenue.
+doc comment-duplicate '| Field | Value |
+| --- | --- |
+| Revenue | 08 |
+| Rev<!-- note -->enue | Measured privately (fixture) |' "$COST750"
+expect "comment-split duplicate Revenue row -> unavailable" comment-duplicate \
+  '[.revenue.display, .net.display, (.net.value | tostring)] | join(" ")' "UNAVAILABLE UNKNOWN null"
+
+# Comments in heading and column labels are omitted when determining the label.
+printf '## Not covered\n%s\n\n## Not <!-- note -->covered\n\n| Field | Value |\n| --- | --- |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n%s\n' \
+  "$REV8" "$COST750" | raw comment-heading
+expect "comment-split duplicate heading is detected" comment-heading \
+  '[.revenue.display, .net.display] | join(" ")' "UNAVAILABLE UNKNOWN"
+doc comment-column "$REV8" '| Read (UTC) | Agent cost | Agent<!-- note --> cost |
+| --- | --- | --- |
+| 2030-01-01 | 007.50 | UNKNOWN |'
+expect "comment-split duplicate Agent cost column is detected" comment-column \
+  '[.cost.display, .net.display] | join(" ")' "UNAVAILABLE UNKNOWN"
+
+# Image alt text is not a rendered Revenue label.
+doc image-label '| Field | Value |
+| --- | --- |
+| Revenue | 08 |
+| ![Revenue](image.png) | Measured privately (fixture) |' "$COST750"
+expect "image alt text does not count as a Revenue label" image-label \
+  '[.revenue.value, .net.value] | join(" ")' "08 0.50"
+
+# Inline comments do not exempt other syntax on the same line from guards.
+printf '## Not covered\n%s\n\n| Revenue | 55 | <!-- operator note -->\n\n## Agent cost per period\n%s\n' \
+  "$REV8" "$COST750" | raw guard-inline-comment
+expect "pipe-led non-table row with an inline comment fails the whole file" guard-inline-comment \
+  '[.revenue.display, .cost.display, .net.display] | join(" ")' "UNAVAILABLE UNAVAILABLE UNKNOWN"
+
+# HTML nodes are allowed only when all their contents are comments/whitespace.
+printf '<!-- a --><h2>Not covered</h2><!-- b -->\n\n## Not covered\n%s\n\n## Agent cost per period\n%s\n' \
+  "$REV8" "$COST750" | raw mixed-comment-html
+expect "HTML plus comment fails the whole file" mixed-comment-html \
+  '[.revenue.display, .cost.display, .net.display] | join(" ")' "UNAVAILABLE UNAVAILABLE UNKNOWN"
+
+# The Node entry point works through a symlink (including macOS /var -> /private).
+ln -s "$PLUGIN_ROOT/lib/revenue-baseline.mjs" "$ROOT/revenue-baseline-link.mjs"
+got="$(node "$ROOT/revenue-baseline-link.mjs" "$ROOT/.planning/evidence/BASELINE-zero-both.md" | jq -r '.net.value')"
+[ "$got" = "0" ] && ok "Node CLI runs through a symlinked module path" || err "symlinked module invocation" "expected 0, got $got"
+
 # ── Decimals of any size subtract exactly ────────────────────────────────────
 # 1000000000000 - 7.50 = 999999999992.50
 doc big-int '| Field | Value |
