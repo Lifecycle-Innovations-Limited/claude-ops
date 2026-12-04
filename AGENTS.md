@@ -4,7 +4,7 @@ The repository root is the marketplace. Its plugin lives in `claude-ops/`. Run t
 
 | Check | Command | Reference time |
 | --- | --- | --- |
-| Install locked dependencies and ShellCheck | `.agents/setup` | 13 s cold package install, 2 s warm |
+| Install locked dependencies and test tools (ShellCheck, rsync, sqlite3) | `.agents/setup` | 13 s cold package install, 2 s warm |
 | Check restored dependencies | `.agents/resume` | <1 s |
 | Formatting | `npm --prefix claude-ops run lint` | 3 s |
 | Package smoke and secret scan | `npm --prefix claude-ops test` | 2 s |
