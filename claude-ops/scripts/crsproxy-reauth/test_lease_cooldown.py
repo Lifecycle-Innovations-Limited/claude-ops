@@ -107,19 +107,24 @@ def test_acquire_lease_unreadable_does_not_steal():
 
         # Fresh lease held by another process, deliberately unparseable.
         lease_path.write_text("{ not valid json")
+        original_fd = lease_path.open("rb")
+        original_identity = os.fstat(original_fd.fileno())
         os.chmod(lease_path, 0o000)
         try:
-            before = lease_path.stat().st_mtime_ns
             result = bu_reauth.acquire_lease("claude", max_wait=0)
             # Either it failed to acquire, or it removed the corrupt file and
-            # claimed cleanly — but it must never leave another holder's file
-            # overwritten in place while still reporting success on a file it
-            # could not read.
+            # claimed a new file. An open descriptor pins the original inode,
+            # so identity comparison remains valid even when both files share
+            # the same timestamp.
             if result is True:
                 data = json.loads(lease_path.read_text())
                 assert data["pid"] == os.getpid(), "claimed a lease it did not create"
-                assert lease_path.stat().st_mtime_ns != before, "overwrote in place"
+                replacement = lease_path.stat()
+                assert (replacement.st_dev, replacement.st_ino) != (
+                    original_identity.st_dev, original_identity.st_ino
+                ), "replaced lease retained the original file identity"
         finally:
+            original_fd.close()
             try:
                 os.chmod(lease_path, 0o600)
             except OSError:

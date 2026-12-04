@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+missing=()
+for command in shellcheck rsync sqlite3; do
+  command -v "$command" >/dev/null || missing+=("$command")
+done
+if ((${#missing[@]})); then
+  sudo -n apt-get update -qq
+  sudo -n apt-get install -y --no-install-recommends "${missing[@]}"
+fi
+npm --prefix claude-ops ci --no-audit --no-fund --prefer-offline
