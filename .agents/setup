@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+if ! command -v shellcheck >/dev/null; then
+  sudo -n apt-get update -qq
+  sudo -n apt-get install -y --no-install-recommends shellcheck
+fi
+npm --prefix claude-ops ci --no-audit --no-fund --prefer-offline

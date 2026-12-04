@@ -1,0 +1,7 @@
+# Optional local viewer: serve only the shipped synthetic fixture, never collect.
+services:
+  planner-sample:
+    cwd: claude-ops/skills/ops-social-planner
+    command: node lib/planner.mjs serve --port "$PORT" --out ui/state.sample.json
+    health: /state.json
+    port: 7937
