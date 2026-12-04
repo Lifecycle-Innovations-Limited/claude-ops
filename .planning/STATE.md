@@ -1,13 +1,19 @@
 ---
 current_milestone: M1
 current_phase: 18
-updated: 2026-12-02
+updated: 2026-12-05
+progress:
+  completed_plans: 8
+  total_plans: 9
+  percent: 89
 ---
 
 # State
 
 Current Phase: 18 (Profit-steering delivery)
 
+- Overall plan completion: 89% (8 of 9 tracked `*-PLAN.md` files have a matching `*-SUMMARY.md` in the same phase). Five legacy summaries have no matching plan file and are excluded from both counts.
+- M1 plan completion: 0% (0 of 1 plans complete, Phase 18).
 - M1 requirements recorded as met: 4 of 10 (R1–R4), as recorded in `REQUIREMENTS.md`.
 - Phase 18 plan records with a matching summary: 0 of 1. `phases/18-profit-steering/18-01-PLAN.md` has no matching summary.
 - Phase 18 execution progress: UNKNOWN. The summary count measures planning records only.
