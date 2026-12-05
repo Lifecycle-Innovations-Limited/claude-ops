@@ -8,7 +8,7 @@ updated: 2026-12-02
 
 Current Phase: 18 (Profit-steering delivery)
 
-- M1 requirements recorded as met: 4 of 10 (R1–R4), as recorded in `REQUIREMENTS.md`.
+- M1 requirements recorded as met: 5 of 10 (R1–R4 and R9), as recorded in `REQUIREMENTS.md`.
 - Phase 18 plan records with a matching summary: 0 of 1. `phases/18-profit-steering/18-01-PLAN.md` has no matching summary.
 - Phase 18 execution progress: UNKNOWN. The summary count measures planning records only.
 
