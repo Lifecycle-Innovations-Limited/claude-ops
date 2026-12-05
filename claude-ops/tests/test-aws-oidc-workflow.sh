@@ -40,7 +40,7 @@ expect_absent() {
 expect_fixed "workflow can be run on demand" "workflow_dispatch:"
 expect_fixed "OIDC token permission is present" "id-token: write"
 expect_fixed "production environment limits the token subject" "environment: production"
-expect_fixed "AWS credentials come from the pinned OIDC action" "uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0"
+expect_fixed "AWS credentials come from the pinned OIDC action" "uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2"
 expect_absent "AWS credentials action is not pinned to a mutable tag" "uses: aws-actions/configure-aws-credentials@v6"
 expect_fixed "the role ARN comes from a repository variable" 'role-to-assume: ${{ vars.AWS_ROLE_TO_ASSUME }}'
 expect_fixed "the log group comes from a repository variable" 'vars.AWS_SMOKE_LOG_GROUP'
