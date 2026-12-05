@@ -42,6 +42,8 @@ See `phases/17-legacy/`.
 
 ## M1: Profit steering across rules, skills and daemon
 
+Plan completion: 0% (0 of 6 Phase 18 plans have a matching summary).
+
 Goal: agents steer projects toward profit, and the daemon tells the truth about failures. Requirements: R1 to R10 in `REQUIREMENTS.md`.
 
 ### Phase 18: Profit-steering delivery (current)
