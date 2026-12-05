@@ -21,6 +21,8 @@ One line per milestone. Evidence entries are append-only; verdicts update in pla
 | 2026-12-03 | public signal | E1 | Six observed contributor logins outside the fleet accounts (hypehouseagency, viktor958, ringo380, wuzX56, nickvelten, TogithaNisal); affiliation UNKNOWN; no verified outside-contributor count | GitHub contributors API, read 2026-12-03 11:15 UTC |
 | 2026-12-03 | public signal | UNKNOWN | Clones: UNKNOWN (traffic API 403) | GitHub traffic API, read 2026-12-03 11:15 UTC |
 | 2026-12-03 | public signal | UNKNOWN | Installs: UNKNOWN (no installation measurement available) | n/a |
+| 2026-12-05 | public signal | E1 | 566 stars, 65 forks, 1 watcher, 0 open issues. No separate reading was recorded here for 4 Dec. | [GitHub repository API](https://api.github.com/repos/Lifecycle-Innovations-Limited/claude-ops) and issue list, read 15:34 UTC |
+| 2026-12-05 | public signal | UNKNOWN | Outside contributors: UNKNOWN. GitHub lists 9 user accounts and 6 bots but does not establish affiliation. Installs: UNKNOWN (no install count available). Clones: UNKNOWN (traffic API returned HTTP 403). | [GitHub contributors API](https://api.github.com/repos/Lifecycle-Innovations-Limited/claude-ops/contributors) and repository traffic API, read 15:34 UTC |
 
 ### Gate notes
 
