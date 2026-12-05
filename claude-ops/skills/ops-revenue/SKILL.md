@@ -152,6 +152,31 @@ aws ce get-cost-forecast \
 cat "${CLAUDE_PLUGIN_ROOT}/scripts/registry.json" 2>/dev/null | jq '[.projects[] | {alias, name, stage: (.revenue_stage // .revenue.stage // "pre-revenue"), mrr: (.mrr // 0), source: (.source // "git"), type: (.type // "repo")}]'
 ```
 
+### Revenue minus agent cost per project (baseline file)
+
+A project checkout may hold `.planning/evidence/BASELINE-<project>.md` with an
+"Agent cost per period" table and a "Not covered" table that has a Revenue row.
+`bin/ops-revenue-baseline` reads it and returns revenue, the latest cumulative
+agent cost and `net` (revenue minus cost) as JSON:
+
+```bash
+"${CLAUDE_PLUGIN_ROOT}/bin/ops-revenue-baseline" --registry
+```
+
+It resolves the registry with the shared registry helpers, so both registry
+shapes work and `~/` paths are expanded, and prints one entry per baseline file
+found in a registered checkout.
+
+The file is parsed as GitHub Flavored Markdown with the plugin's npm packages.
+If a field shows `UNAVAILABLE` with the reason "Markdown parser not installed",
+run `npm ci` in `${CLAUDE_PLUGIN_ROOT}` and read again; do not read the amounts
+from the file by hand.
+
+Render each field's `display` as given. `PRIVATE`, `UNKNOWN` and `UNAVAILABLE`
+are never replaced by a number or by 0, `net` is `UNKNOWN` unless both sides are
+known, and a private figure is never looked up or printed. Do not infer revenue
+and do not call a lower cost a saving.
+
 ### External project revenue (Shopify, custom SaaS)
 
 ```!
@@ -209,6 +234,11 @@ REVENUE PIPELINE
  ──────────────────────────────────────────────────────────────
  TOTAL MRR                                 $[X]
  TOTAL SHOPIFY GMV (30d)                   $[X]
+
+REVENUE MINUS AGENT COST (baseline files)
+ PROJECT        REVENUE      AGENT COST (latest read)    NET
+ ──────────────────────────────────────────────────────────────
+ [project]      [display]    [display] ([read], when present)   [display]
 
 RUNWAY ESTIMATE
  Monthly burn (AWS):  $[X]

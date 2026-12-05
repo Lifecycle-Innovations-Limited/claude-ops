@@ -1,0 +1,1505 @@
+{
+  "about": "Generated Markdown documents with the Revenue value and the last Agent cost cell as rendered by cmark-gfm (table extension, raw HTML on); null when cmark-gfm renders no single such cell. All amounts are invented.",
+  "cases": [
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n- | [Revenue](u) | 6 |\n| 2030-01-02 | 0 |\n\n## Not covered ##\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "5"
+    },
+    {
+      "markdown": "## Not covered\n     ## **Not covered**\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n> | Rev_enue | 4 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n    <div>\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n   | --- | --- |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "0",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n- > | Revenue | 08 |\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n- > **Not covered**\n\ntext\n",
+      "revenue": "0",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n    Field | Value\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": "12.5",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n| 2030-01-01 | 007.50 |\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n  <!--\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n- | --- | --- |\n- \n- | Field | Value |\n- | --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "<h2>Not covered</h2>\n## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n- > <span>a</span>\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n    known | unknown\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\n\t</details>\nSome prose.\n\n     <pre>\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n\t| [Revenue](u) | 6 |\n",
+      "revenue": "08",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n    * * *\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "0",
+      "cost": "5"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\n   ___\ntext\n",
+      "revenue": "12.5",
+      "cost": "3"
+    },
+    {
+      "markdown": "### Not covered\n## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n  - \n  - ````\n  - ## Agent cost per period\n  - \n  - Some prose.\n  - > | 2030-01-02 | UNKNOWN |\n\n1. \\## Not covered\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "    Not covered\n## Not covered\n  - \n  - | Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n        indented\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n> \n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n~~~\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n   | Revenue | UNKNOWN |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n  - | Revenue | **08** |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n   | revenue | 3 |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n> ##  Not covered\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n- > text `<!--` here\n\n| Field | Value |\n| --- | --- |\n    ```\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n\t1234567890. note | Measured privately (x)\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n   | Revenue |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n    indented\n## Agent cost per period\n\t\n\tSome prose.\n\t\n\t| Read (UTC) | Agent cost |\n\t| --- | --- |\n\t     | Revenue | 1 | 2 |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": "0",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n\tField | Value |\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n    \n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n<!-- note -->\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n  ---\n\n  :--- | ---:\n## Other\n\n   | Revenue | 1 | 2 |\ntext\n",
+      "revenue": "12.5",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n> \n> Some prose.\n> \n> | Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "0",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n````\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n   </div>\n\n## Agent cost per period\n\nSome prose.\n\n\t| Read (UTC) | Agent cost |\n\t| --- | --- |\n\t| 2030-01-01 | 5 |\n\t| 2030-01-02 | 3 |\n\t\n\t## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n> ## Other\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n| A &amp; B | 3 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "0"
+    },
+    {
+      "markdown": "  - :--- | ---:\n## Not covered\n| Revenue |\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n- > ## Other\n",
+      "revenue": "0",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| A &amp; B | 3 |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| 2030-01-02 | UNKNOWN |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| Revenue | 08 | <!-- x -->\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "12.5",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\n  <!--\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n- > | \\| Revenue | 2 |\n| Field | Value |\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n- > 1234567890. note | Measured privately (x)\n\n  - **Not covered**\n  - ## Agent cost per period\n  - \nSome prose.\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n  - | Field | Value\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n1. one\n\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n- ***\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n   2030-01-03 | 9\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n\t| 2030-01-02 | 0 |\n\t- > 1. one\n\t\n\t## Other\n\t\n\ttext\n",
+      "revenue": null,
+      "cost": "5"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n  ## Other\n",
+      "revenue": "08",
+      "cost": "3"
+    },
+    {
+      "markdown": "**Not covered**\n## Not covered\n\n  - | Field | Value |\n  - | --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n  known | unknown\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n    1234567890. note | Measured privately (x)\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Rev\\|enue | 4 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "0",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "  - *** | ***\n## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n> :--- | ---:\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": "12.5",
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n1. ## **Not covered**\n| 2030-01-02 | Measured privately (x) |\n\n> <div>\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "5"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n> #Not covered\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n  - | Revenue | 1 | 2 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n- --- | ---\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n  - | Read (UTC) | Agent cost |\n  - | --- | --- |\n  - | 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n- > `` ` ``` x\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n- | Revenue | &#48;8 |\n\ntext\n",
+      "revenue": "0",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n    ## Agent cost per period\n\nSome prose.\n---\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\ttext `<!--` here\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": "12.5",
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n===\n1. | Revenue | 08 |\n| Revenue | 08 |\n    - item\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n- > ---\n| 2030-01-02 | 3 |\n\n\ntext\n",
+      "revenue": null,
+      "cost": "5"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n- <b>x</b> | y\n\n  ## Other\n\ntext\n",
+      "revenue": "12.5",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nRevenue | 5\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "\n## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n- known | unknown\n\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": "12.5",
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n> | --- | --- |\n> | 2030-01-01 | 5 |\n> | 2030-01-02 | 0 |\n> \n> ## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n\t| Margin | 9 |\n\t| Revenue | 08 |\n\t\n\t   ## Not covered ##\n\t## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\nNot covered\r## Not covered\n  | Rev_enue | 4 |\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\n- > <details>\ntext\n",
+      "revenue": "12.5",
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n  ## **Not covered**\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n-     indented\n  ## Not covered\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "5"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n- <b>x</b> | y\n- >     indented\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n  -->\n| 2030-01-02 | 0 |\n#Not covered\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": ""
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\n> text\n",
+      "revenue": "0",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n- > > known | unknown\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n1. | Rev\\|enue | 4 |\n",
+      "revenue": null,
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n    | Field | Value |\n    | --- | --- |\n    | Margin | 9 |\n    | Revenue | UNKNOWN |\n    \n    ## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Revenue |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n  - Revenue | 5\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\n> quote\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n    | revenue | 3 |\n\n| Field | Value |\n| --- | --- |\n    | Margin | 9 |\n    | Revenue | 08 |\n    \n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n    <h2>Not covered</h2>\n| --- | --- |\n    | revenue | 3 |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\nField | Value |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "Value"
+    },
+    {
+      "markdown": "## Not covered\n\n### Not covered\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n  -     indented\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n  | Field | Value\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n- > </pre>\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n> | :--- | ---: |\n\n##  Not covered\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "12.5",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n- \n- text\n",
+      "revenue": "0",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\n- ## Not covered\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n  *** | ***\n| --- | --- |\n| Margin | 9 |\n  Not covered\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n    | **Revenue** | Measured privately (x) |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n<b>x</b> | y\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n    | --- | --- |\n    | 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\n> > quote\ntext\n",
+      "revenue": "12.5",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n## **Not covered**\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n1234567890. note | Measured privately (x)\n\n## Agent cost per period\n\nSome prose.\n\n- > * * *\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n    <h2>Not covered</h2>\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n   | Revenue |\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n    > quote\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n## **Not covered**\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Read (UTC) | Agent co_st |\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n> <!--\n- > *** | ***\n\n## Other\n\ntext\n| Field | Value | Value |\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n     - item\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n- > | Revenue |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n    ## Not covered\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n\t- known | unknown\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n    | Revenue | 08 |\n| --- | --- |\n    | Margin | 9 |\n    | Revenue | Measured privately (x) |\n    \n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n\t| Revenue | 08 | <!-- x -->\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "12.5",
+      "cost": "5"
+    },
+    {
+      "markdown": "1. </details>\n## Not covered\n- > | revenue | 3 |\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n  \n  Some prose.\n  \n  | Read (UTC) | Agent cost |\n  | --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n  <b>x</b> | y\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n  - 1. one\n\n## Other\n\ntext\n",
+      "revenue": "0",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n   | Revenue | &#48;8 |\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\n  - #Not covered\n   ## Other\ntext\n   \\## Not covered\n",
+      "revenue": "0",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n\n1. ---\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n- \nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\n",
+      "revenue": "0",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n````\n\n| Field | Value |\n| --- | --- |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n> **Not covered**\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n  <!-- note -->\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "    - > | Revenue |\n    \n    | Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\n\t| Revenue | UNKNOWN |\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n   </div>\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n  - ## Other\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n    ## **Not covered**\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\n     | A &amp; B | 3 |\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n    2030-01-03 | 9\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n     | **Revenue** | Measured privately (x) |\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n```\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n  - | 2030-01-01 | 5 |\n  - | 2030-01-02 | 3 |\n  - \n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n</div>\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n   | **Revenue** | Measured privately (x) |\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "   | Revenue | **08** |\n## Not covered\n\n  - | **Revenue** | Measured privately (x) |\n| Field | Value |\nwww.example.com | x\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n***\n\t\ntext\n",
+      "revenue": null,
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n\t| Field | Value |\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n    | Rev\\|enue | 4 |\n\ntext\n1. www.example.com | x\n",
+      "revenue": "Measured privately (x)",
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n1. *** | ***\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n\t| 2030-01-02 | 007.50 |\n\t\n\t## Other\n\t\ntext\n",
+      "revenue": null,
+      "cost": "5"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\n  - Some prose.\n  - \n  - | Read (UTC) | Agent cost |\n  - | --- | --- |\n  - | 2030-01-01 | 5 |\n  - | 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\n  </div>\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n  - | 2030-01-01 | 5 |\n  - | 2030-01-02 | 0 |\n  - \n  - - ***\n## Other\n\ntext\n",
+      "revenue": "12.5",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n  | Field | Value |\n  | --- | --- |\n  | Margin | 9 |\n  | Revenue | UNKNOWN |\n  \n  ## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\nNot covered\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n1. ___\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\ntext `<!--` here\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\n",
+      "revenue": "UNKNOWN",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n    Not covered\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\n    Some prose.\n    \n    | Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n-->\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\n  - Some prose.\n  - \n  - | Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n     - item\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n1. \n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n<span>a</span>\n\nSome prose.\n\n    | Read (UTC) | Agent cost |\n    | --- | --- |\n    | 2030-01-01 | 5 |\n    | 2030-01-02 | 007.50 |\n    \n## Other\n\ntext\n",
+      "revenue": "0",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n  - | Field | Value |\n  - | --- | --- |\n  - | Margin | 9 |\n  - | Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n- > :--- | ---:\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n\n## Other\n    \t- item\n    \ntext\n",
+      "revenue": "08",
+      "cost": "5"
+    },
+    {
+      "markdown": "## Not covered\n```\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\n\tTab\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\t~~~\n\n    Revenue | 77 |\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n- | --- | --- |\n\nknown | unknown\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": "0",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "  #Not covered\n## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\n  - Some prose.\n\n| Read (UTC) | Agent cost |\n- ___\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\ntext\n",
+      "revenue": "08",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n- - known | unknown\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n\t| 2030-01-02 | 3 |\n\t\n\t## Other\n\t\ntext\n",
+      "revenue": null,
+      "cost": "5"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## `Not covered`\n## Agent cost per period\n  \n  Some prose.\n  \n  | Read (UTC) | Agent cost |\n  | --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n**Not covered**\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n:--- | ---:\n\n## Other\n## Not covered\n\ntext\n",
+      "revenue": null,
+      "cost": "---:"
+    },
+    {
+      "markdown": "## Not covered\n\n    `` ` ``` x\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": "0",
+      "cost": "0"
+    },
+    {
+      "markdown": "- > > quote\n## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\t<pre>\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n<span>a</span>\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n- >     indented\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\t-->\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n  - ## `Not covered`\n> | &#82;evenue | 4 |\n  - | Revenue | 12.5 |\n  - \n## Agent cost per period\n   - item\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\n- > <!-- note -->\n|---|---|---|\nSome prose.\n\n| Read (UTC) | Agent cost |\n     * * *\n| --- | --- |\n| 2030-01-01 | 5 |\n\n## Other\n     | --- | --- |\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n   | Rev_enue | 4 |\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\n    <!-- note -->\n  > quote\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n> a<br>b\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n- > <span>a</span>\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "5"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n  | Rev_enue | 4 |\n| Margin | 9 |\n| Revenue | 08 |\n\n> :--- | ---:\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "3"
+    },
+    {
+      "markdown": "1. </pre>\n## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n  - :--- | ---:\n\t</pre>\n   -->\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "5"
+    },
+    {
+      "markdown": "\t#Not covered\n## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n  `` ` ``` x\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n  - *** | ***\n\n## Agent cost per period\n\nSome prose.\n1. ---\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n\t~~~\n",
+      "revenue": null,
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n\\## Not covered\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n1. *** | ***\n\n   | Revenue | &#48;8 |\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n   <pre>\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n\t2030-01-03 | 9\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n- ---\n> a<br>b\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n    1. one\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n    ## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n    \n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": "0",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n  \nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\nField | Value |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n> - known | unknown\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": "12.5",
+      "cost": "5"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\n\t````\nSome prose.\n  ===\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n1. www.example.com | x\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n- \n- ## Agent cost per period\n- \n- Some prose.\n- \n| --- | --- |\n  - | Revenue | 08 | <!-- x -->\n     | Revenue | &#48;8 |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n---\n\n| Field | Value |\n| --- | --- |\n> text `<!--` here\n| Margin | 9 |\n| Revenue | 08 |\n- | Read (UTC) | Agent co_st |\n\n## Agent cost per period\n\nSome prose.\n   | A &amp; B | 3 |\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n     ___\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n   [x]: /u\n## Other\n\n   Field | Value\ntext\n",
+      "revenue": "12.5",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n  - \ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\n  <!--\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n- <div>\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n- ## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n  - 2030-01-03 | 9\n\n## Not covered\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n  ## Not covered\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| Revenue |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n  </pre>\n",
+      "revenue": "12.5",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "- *** | ***\n## Not covered\n\n| Field | Value |\n| --- | --- |\n1. `` ` ``` x\n```\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n  - \n  - ## Agent cost per period\n- Not covered\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "12.5",
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\n- Some prose.\n- \n- | Read (UTC) | Agent cost |\n- | --- | --- |\n- | 2030-01-01 | 5 |\n- | 2030-01-02 | 007.50 |\n\n\t| Revenue | **08** |\n## Other\n\ntext\n",
+      "revenue": "0",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n       indented\n| Revenue | 08 |\n## Agent cost per period\n\n   \nSome prose.\n\n| Read (UTC) | Agent cost |\n\tNot covered\r## Not covered\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n    *** | ***\n\nSome prose.\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n- \n- | Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n  - | **Revenue** | Measured privately (x) |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n| Rev\\|enue | 4 |\n",
+      "revenue": "08",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n```\n- > | Rev_enue | 4 |\n  \n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n\t## `Not covered`\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n- \n- ## Other\ntext\n",
+      "revenue": null,
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n- #Not covered\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n- > Not covered\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n> </details>\n",
+      "revenue": "08",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n   | Field | Value |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\t\n\t## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "    <pre>\n## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n    \n    Some prose.\n    \n    | Read (UTC) | Agent cost |\n    | --- | --- |\n    | 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n\t| Revenue | 1 | 2 |\n> <b>x</b> | y\n",
+      "revenue": "0",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n   <div>\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "\n## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n- | 2030-01-02 | UNKNOWN |\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n    \n    | Field | Value |\n    | --- | --- |\n> > quote\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\n   | [Revenue](u) | 6 |\n~~~\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n- > <b>x</b> | y\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n  - \tTab\n## Agent cost per period\n\n     ## Not covered\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n  | 2030-01-01 | 5 |\n  | 2030-01-02 | 3 |\n\n## Other\n\ntext\n- > * * *\n",
+      "revenue": null,
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n   | Read (UTC) | Agent co_st |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n\t## Other\n| 2030-01-02 | 0 |\n\n## Other\n\n\ttext `<!--` here\ntext\n",
+      "revenue": "12.5",
+      "cost": "5"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\n  - | Rev\\|enue | 4 |\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n     <span>a</span>\n\ntext\n",
+      "revenue": "0",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\n- > | Revenue | 1 | 2 |\nSome prose.\n\n| Read (UTC) | Agent cost |\nwww.example.com | x\n| --- | --- |\n> www.example.com | x\n| 2030-01-01 | 5 |\n   Not covered\r## Not covered\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "3"
+    },
+    {
+      "markdown": "    ## Not covered\n    \n    | Field | Value |\n    | Margin | 9 |\n    | Revenue | Measured privately (x) |\n  | :--- | ---: |\n\n## Agent cost per period\n\n    <span>a</span>\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\n- 2030-01-03 | 9\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n  - Not covered\r## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\n\t## Not covered ##\ntext\n| revenue | 3 |\n",
+      "revenue": null,
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n- > | **Revenue** | Measured privately (x) |\n\nSome prose.\n  1234567890. note | Measured privately (x)\n\n| Read (UTC) | Agent cost |\n1. #Not covered\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| Revenue |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n- \\## Not covered\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n\t| Read (UTC) | Agent cost |\n\t| --- | --- |\n\t| 2030-01-01 | 5 |\n\t| 2030-01-02 | 007.50 |\n\t\n\t## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n  - 2030-01-03 | 9\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n     | 2030-01-01 | 007.50 |\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": "0",
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": "0",
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n  | Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n1. </details>\n    <!-- note -->\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n#Not covered\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "0",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n\t| Field | Value |\n\t| --- | --- |\n\t| Margin | 9 |\n\tknown | unknown\n\t     \n\t| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n   ````\n| 2030-01-02 | 007.50 |\n\n## Other\n\n> | Field | Value | Value |\ntext\n",
+      "revenue": null,
+      "cost": "5"
+    },
+    {
+      "markdown": "  ## Not covered\n  \n  | Field | Value |\n  | Margin | 9 |\n| Revenue | Measured privately (x) |\n  | [Revenue](u) | 6 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n- Field | Value\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n     :--- | ---:\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": ":--- | ---:\n## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\n- | :--- | ---: |\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n| Field | **Value** |\n",
+      "revenue": null,
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n    | --- | --- |\n    | Margin | 9 |\n    | Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n    -->\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n   ~~~\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\n- | **Revenue** | Measured privately (x) |\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| 2030-01-02 | UNKNOWN |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n  - | :--- | ---: |\n\n     - item\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\n\t***\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n   ```\n",
+      "revenue": "08",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n===\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n   | Field | Value\n",
+      "revenue": "UNKNOWN",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\n  - Not covered\r## Not covered\ntext\n",
+      "revenue": null,
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n> | Revenue | 08 | <!-- x -->\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n- > \tTab\n\ntext\n",
+      "revenue": "08",
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n  <b>x</b> | y\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n- > </details>\n\nSome prose.\n\n  - | Read (UTC) | Agent cost |\n  - | --- | --- |\n  -   | :--- | ---: |\n  - | 2030-01-01 | 5 |\n  - | 2030-01-02 | 3 |\n## Other\n- > </div>\n\n   | [Revenue](u) | 6 |\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": null
+    },
+    {
+      "markdown": "     ## Agent cost per period\n## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n  \n  ## Agent cost per period\n  \n  Some prose.\n  \n  | Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\ntext\n1. | revenue | 3 |\n",
+      "revenue": "UNKNOWN",
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n|---|---|---|\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n> -->\n| Read (UTC) | Agent cost |\n     Not covered\r## Not covered\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n1. | Revenue | UNKNOWN |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n    | :--- | ---: |\n| Field | Value |\n| --- | --- |\n| Revenue | UNKNOWN |\n1. ## Agent cost per period\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n   |---|---|---|\n\n## Other\n\n  - ## Not covered ##\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "       indented\n## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n\t## Not covered ##\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n> | Field | Value |\n> | --- | --- |\n> | Margin | 9 |\n> | Revenue | 0 |\n> > text `<!--` here\n> \n## Agent cost per period\n\nSome prose.\n    | [Revenue](u) | 6 |\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n- text `<!--` here\n",
+      "revenue": "0",
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n\ntext\n",
+      "revenue": "08",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\t| Rev\\|enue | 4 |\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n- > | :--- | ---: |\n\ntext\n",
+      "revenue": "08",
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n> *** | ***\n    ````\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\n> [x]: /u\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n    | **Revenue** | Measured privately (x) |\n",
+      "revenue": null,
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n   ## Not covered ##\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n     #Not covered\n| 2030-01-02 | 007.50 |\n1. | 2030-01-01 | 007.50 |\n\n## Other\n\ntext\n    `` ` ``` x\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n> <span>a</span>\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n  \n  text\n",
+      "revenue": "0",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| Field | Value\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n> ### Not covered\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "12.5",
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n\t:--- | ---:\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n  | Field | Value |\n> | Revenue | **08** |\n     a<br>b\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n    ## Other\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n> <details>\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n- > | Read (UTC) | Agent co_st |\n    | Revenue | 1 | 2 |\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": "12.5",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\nwww.example.com | x\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n| Field | Value |\n\ntext\n",
+      "revenue": "0",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n- > text `<!--` here\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "0",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n- > **Not covered**\n",
+      "revenue": "Measured privately (x)",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n\n   <h2>Not covered</h2>\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\n  ```\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\n--- | ---\ntext\n- Field | Value |\n",
+      "revenue": "0",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n    #Not covered\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": "12.5",
+      "cost": "5"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n  ## `Not covered`\n---\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\n  - Some prose.\n\n| Read (UTC) | Agent cost |\n\t<details>\n| --- | --- |\n| 2030-01-01 | 5 |\n  ## Not covered\n| 2030-01-02 | 0 |\n\n> <h2>Not covered</h2>\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\n- | Field | **Value** |\nSome prose.\n\n> * * *\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n   known | unknown\n\n## Other\n\t\n\ttext\n\t\t| 2030-01-01 | 007.50 |\n",
+      "revenue": "08",
+      "cost": "unknown"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n**Not covered**\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\n1. | 2030-01-01 | 007.50 |\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n     </details>\n| 2030-01-01 | 5 |\n\n## Other\n\ntext\n  - ````\n",
+      "revenue": "08",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n\t## **Not covered**\n| Field | Value |\n| --- | --- |\n- | Margin | 9 |\n- | Revenue | 08 |\n- \n- ## Agent cost per period\n- \nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n   </details>\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n  - \n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n     \n| 2030-01-02 | 007.50 |\nNot covered\r## Not covered\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "5"
+    },
+    {
+      "markdown": "   | Rev_enue | 4 |\n## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n     | \\| Revenue | 2 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "5"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\n**Not covered**\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n- > > quote\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n- > <details>\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": "0",
+      "cost": "0"
+    },
+    {
+      "markdown": "| A &amp; B | 3 |\n---\n## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n1. </details>\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n- ## **Not covered**\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\n  - | 2030-01-01 | 007.50 |\ntext\n",
+      "revenue": "12.5",
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n     ##  Not covered\n:--- | ---:\ntext\n",
+      "revenue": "08",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "    | Revenue | 08 | <!-- x -->\n\t**Not covered**\n## Not covered\n\n     | 2030-01-02 | UNKNOWN |\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": "12.5",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n- | A &amp; B | 3 |\n| Revenue | 08 |\n\n## Agent cost per period\n\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n  | Field | Value |\n  | --- | --- |\n- item\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n      indented\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "    ***\n## Not covered\n\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\n> | Field | Value |\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n- > ## Not covered\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n| [Revenue](u) | 6 |\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n> ## Not covered\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| 2030-01-01 | 007.50 |\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "3"
+    },
+    {
+      "markdown": "| Read (UTC) | Agent co_st |\n## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n1. | 2030-01-01 | 007.50 |\n| Field | Value\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 007.50 |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": "12.5",
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n~~~\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n  - ## Agent cost per period\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n  `` ` ``` x\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": ""
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n\t| Revenue | **08** |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\n> | Revenue | UNKNOWN |\nField | Value |\ntext\n- | Rev_enue | 4 |\n",
+      "revenue": "Measured privately (x)",
+      "cost": "5"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n    #Not covered\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\n## Agent cost per period\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n>     indented\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "12.5",
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\tNot covered\n\n## Agent cost per period\n\nSome prose.\n  |---|---|---|\n\n*** | ***\n| --- | --- |\n| 2030-01-01 | 5 |\n  | Revenue | 08 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "12.5",
+      "cost": null
+    },
+    {
+      "markdown": "     | Field | **Value** |\n## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n## Agent cost per period\n1. ## `Not covered`\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\nRevenue | 77 |\n| 2030-01-02 | 007.50 |\n\n## Other\n- | **Revenue** | Measured privately (x) |\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "    ## Not covered\n    \n    | Field | Value |\n    | --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n  - <b>x</b> | y\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "5"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n1. <h2>Not covered</h2>\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n  <b>x</b> | y\n",
+      "revenue": "08",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n- > Not covered\r## Not covered\n\nSome prose.\n\n\t| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n  ===\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\n  | 2030-01-01 | 007.50 |\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\nknown | unknown\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\n\tSome prose.\n\t\n\t| Read (UTC) | Agent cost |\n\t| --- | --- |\n\t| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n    - item\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n  *** | ***\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": "***"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n   Not covered\n| Revenue | 08 |\n  - | Field | Value\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\n\t<!-- note -->\nSome prose.\n\n| Read (UTC) | Agent cost |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n- \\## Not covered\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n\t</details>\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n1. 1. one\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n\t| [Revenue](u) | 6 |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n     ~~~\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "12.5",
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 12.5 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n- > | Revenue | 08 |\n\ntext\n",
+      "revenue": "12.5",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n  Revenue | 5\n| Margin | 9 |\n  - | Revenue | 08 |\n  - \n  - ## Agent cost per period\n  - \n  - Some prose.\n  - \n| Read (UTC) | Agent cost |\n---\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n## Other\n\ntext\n",
+      "revenue": "5",
+      "cost": null
+    },
+    {
+      "markdown": "  - ===\n## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n> <!-- note -->\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": "Measured privately (x)"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n    <div>\n- ## Agent cost per period\n- \tRevenue | 77 |\n- \n- Some prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n  - <b>x</b> | y\n| 2030-01-02 | UNKNOWN |\n| Revenue | UNKNOWN |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "5"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\t| Revenue |\n````\n\n## Other\n\ntext\n  - | \\| Revenue | 2 |\n",
+      "revenue": "08",
+      "cost": "3"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n1. ##  Not covered\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n## Agent cost per period\n\nSome prose.\n- > \n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\ntext\n- > | Field | Value |\n",
+      "revenue": null,
+      "cost": "UNKNOWN"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n- known | unknown\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | UNKNOWN |\n\n## Other\n\n1. | Rev\\|enue | 4 |\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": null
+    },
+    {
+      "markdown": "## Not covered\n\n| **Revenue** | Measured privately (x) |\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | Measured privately (x) |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 0 |\n\n## Other\n\ntext\n",
+      "revenue": "Measured privately (x)",
+      "cost": "0"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 0 |\n\n- item\n## Agent cost per period\n\nSome prose.\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n<!--\n| 2030-01-02 | 0 |\n\n## Other\n\n- | Field | Value | Value |\ntext\n",
+      "revenue": "0",
+      "cost": "5"
+    },
+    {
+      "markdown": "## Not covered\n  | Field | **Value** |\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 007.50 |\n\n## Other\n\ntext\n",
+      "revenue": "UNKNOWN",
+      "cost": "007.50"
+    },
+    {
+      "markdown": "## Not covered\n\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | 08 |\n## Agent cost per period\n\t\n\tSome prose.\n\t\n| Read (UTC) | Agent cost |\n| --- | --- |\n| Read (UTC) | Agent co_st |\n| 2030-01-01 | 5 |\n| 2030-01-02 | 3 |\n\n## Other\n\ntext\n",
+      "revenue": "08",
+      "cost": "3"
+    },
+    {
+      "markdown": "\n| Field | Value |\n| --- | --- |\n| Margin | 9 |\n| Revenue | UNKNOWN |\n\n## Agent cost per period\n\n     | Rev\\|enue | 4 |\nSome prose.\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 5 |\n| 2030-01-02 | Measured privately (x) |\n\n## Other\n\ntext\n",
+      "revenue": null,
+      "cost": "Measured privately (x)"
+    }
+  ]
+}

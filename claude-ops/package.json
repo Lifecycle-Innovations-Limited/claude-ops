@@ -14,6 +14,10 @@
   "dependencies": {
     "classic-level": "^3.0.0",
     "input": "^1.0.1",
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-gfm-table": "^2.0.1",
+    "mdast-util-to-string": "^4.0.0",
+    "micromark-extension-gfm-table": "^2.1.2",
     "playwright": "^1.65.1",
     "telegram": "^2.26.22"
   },
