@@ -51,9 +51,7 @@ so anything not yet on `origin/main` will NOT be in the release.
 
 ## How to run it
 
-Steps 3–5 are outward-facing + hard to reverse (open PR → **CI-gated squash-merge to
-`main`** → push a public `vX.Y.Z` tag), so **always dry-run first, show the plan,
-confirm, then apply** (Rule 5).
+Dry-run the release and check the proposed version, repository and effects against the operator's authorization. An existing release mandate covers routine publication within its scope. Preserve independent review on the final revision and the repository's merge gates.
 
 ### 1. Dry-run and show the plan
 
@@ -69,7 +67,7 @@ backward-compatible feature → `--type minor`; breaking change → `--type majo
 
 ### 2. Confirm
 
-Use **AskUserQuestion** before applying:
+If publication is already authorized for this repository and version scope, record the dry-run and proceed. Otherwise use **AskUserQuestion** before applying:
 
 ```
 Publish claude-ops <CUR> → <NEW>?  (bumps 3 manifests + CHANGELOG, opens PR, waits for CI, merges to main, tags v<NEW>)

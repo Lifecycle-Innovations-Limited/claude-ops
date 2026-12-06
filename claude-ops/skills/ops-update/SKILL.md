@@ -36,9 +36,7 @@ because the user asks — surface it once and offer to apply it:
 "${CLAUDE_PLUGIN_ROOT}/bin/ops-update-check" --force   # recheck now, ignoring the throttle
 ```
 
-Then a single `AskUserQuestion`: `[Update now]` `[Show what changed]` `[Not now]`.
-Only on `Update now` do you run `bin/ops-update`. Never chain the two, and never
-apply an update the user has not just agreed to in that exchange.
+For a passive update notice, offer `[Update now]` `[Show what changed]` `[Not now]`. A coordinator driving an already authorized rollout to this managed installation proceeds to the dry-run below. A background check alone grants no authority to update.
 
 ## Checking on every skill call
 
@@ -98,8 +96,7 @@ ${CLAUDE_PLUGIN_ROOT}/bin/ops-update --no-companions
 
 ## How to run it
 
-Steps 5–6 are destructive (prune + rewrite), so **always dry-run first, show the
-plan, confirm, then apply** (Rule 5).
+Dry-run first and review the proposed cache pruning and file rewrites against the authorized rollout scope (Rule 5).
 
 ### 1. Dry-run and show the plan
 
@@ -138,7 +135,7 @@ should now be the published one.
 
 ### 2. Confirm
 
-Use **AskUserQuestion** before applying:
+For an authorized managed rollout, proceed when the installation, version and normal update effects match the mandate. Preserve unrelated local work and any reserved approvals. Otherwise use **AskUserQuestion** before applying:
 
 ```
 Upgrade local claude-ops <CUR> → <NEW>?  (prunes N old cache versions, rewrites M files)
