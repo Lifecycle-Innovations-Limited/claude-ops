@@ -42,14 +42,14 @@ See `phases/17-legacy/`.
 
 ## M1: Profit steering across rules, skills and daemon
 
-Plan completion: 0% (0 of 6 Phase 18 plans have a matching summary).
+Plan completion: 17% (1 of 6 Phase 18 plans has a matching summary).
 
 Goal: agents steer projects toward profit, and the daemon tells the truth about failures. Requirements: R1 to R10 in `REQUIREMENTS.md`.
 
 ### Phase 18: Profit-steering delivery (current)
 
-- R1 to R4: shipped.
-- R9: release v3.14.0 in progress.
-- R5 to R8: not started; ranked by profit help (R5 first). Each ships as its own PR with its own Linear issue.
+- R1 to R5 and R9: shipped.
+- R6 and R7: session money facts and overdue evidence detection remain open.
+- R8 and R10: baseline reconciliation and recurring recognition readings remain open.
 
-Progress: 4 of 10 requirements met (R1 to R4), counted from `REQUIREMENTS.md`. Phases and tasks beyond this list are UNKNOWN until planned.
+Progress: 6 of 10 requirements met (R1 to R5 and R9), counted from `REQUIREMENTS.md`.
