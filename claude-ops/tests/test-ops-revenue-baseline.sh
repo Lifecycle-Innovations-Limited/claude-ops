@@ -27,12 +27,19 @@ ROOT="$(mktemp -d -t ops-rev-baseline.XXXXXX)"
 trap 'rm -rf "$ROOT"' EXIT
 mkdir -p "$ROOT/.planning/evidence"
 
+scope() {
+  printf '\n## Reporting scope\n\n| Metric | Project | Start (UTC) | End (UTC) | Currency |\n| --- | --- | --- | --- | --- |\n'
+  printf '| Revenue | %s | 2030-01-01 | 2030-02-01 | USD |\n' "$1"
+  printf '| Agent cost | %s | 2030-01-01 | 2030-02-01 | USD |\n\n' "$1"
+}
+
 # fixture <project> <revenue-cell> <cost-cell>...  (one reading per cost cell, in read order)
 fixture() {
   local proj="$1" rev="$2"; shift 2
   local f="$ROOT/.planning/evidence/BASELINE-${proj}.md" day=1 c
   {
     echo "# Cost and decision baseline: ${proj}"
+    scope "$proj"
     echo ""
     echo "## Agent cost per period"
     echo ""
@@ -80,6 +87,13 @@ fixture asym 100.5 10 37.125
 expect "net = revenue - latest cost (100.5 - 37.125 = 63.375)" asym '.net.value' "63.375"
 expect "cost is the latest reading" asym '[.cost.value, .cost.read] | join(" @ ")' "37.125 @ 2030-01-02 09:00"
 expect "revenue is the Revenue row, not another row" asym '.revenue.value' "100.5"
+for change in 's/2030-02-01/2030-03-01/' 's/USD/EUR/' 's/asym/other/'; do
+  sed -i.bak "/^| Agent cost | asym /$change" "$ROOT/.planning/evidence/BASELINE-asym.md"
+  expect "mismatched scope $change" asym '.net.display' UNKNOWN
+  mv "$ROOT/.planning/evidence/BASELINE-asym.md.bak" "$ROOT/.planning/evidence/BASELINE-asym.md"
+done
+sed -i.bak '/^## Reporting scope/,/^## Agent cost per period/{ /^## Agent cost per period/!d; }' "$ROOT/.planning/evidence/BASELINE-asym.md"
+expect 'unscoped numeric amounts' asym '.net.display' UNKNOWN
 
 # ── Private marker never becomes a number ────────────────────────────────────
 fixture priv-cost 50 "Measured privately (restricted record)"
@@ -130,8 +144,8 @@ expect "no Revenue row -> revenue UNAVAILABLE" no-rev \
   '[.revenue.display, .revenue.reason, .net.display] | join(" / ")' "UNAVAILABLE / no Revenue row / UNKNOWN"
 
 # ── Hostile or ambiguous tables never yield a guessed number ─────────────────
-# raw <project>: writes stdin as the baseline file, byte for byte.
-raw() { cat >"$ROOT/.planning/evidence/BASELINE-$1.md"; }
+# raw <project>: prepend matching scope, preserving the supplied test markup.
+raw() { { scope "$1"; cat; } >"$ROOT/.planning/evidence/BASELINE-$1.md"; }
 # doc <project> <revenue-section-body> <cost-section-body>
 doc() {
   printf '## Not covered\n\n%s\n\n## Agent cost per period\n\n%s\n' "$2" "$3" | raw "$1"
@@ -486,6 +500,7 @@ mkdir -p "$RHOME/Projects/app-one/.planning/evidence" "$ROOT/app-two/.planning/e
 # app-one: 9 - 4 = 5.   app-two: private cost -> UNKNOWN.
 printf '## Not covered\n\n| Field | Value |\n| --- | --- |\n| Revenue | 9 |\n\n## Agent cost per period\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | 4 |\n' \
   >"$RHOME/Projects/app-one/.planning/evidence/BASELINE-app-one.md"
+scope app-one >>"$RHOME/Projects/app-one/.planning/evidence/BASELINE-app-one.md"
 printf '## Not covered\n\n| Field | Value |\n| --- | --- |\n| Revenue | 9 |\n\n## Agent cost per period\n\n| Read (UTC) | Agent cost |\n| --- | --- |\n| 2030-01-01 | Measured privately (restricted record) |\n' \
   >"$ROOT/app-two/.planning/evidence/BASELINE-app-two.md"
 jq -n --arg p2 "$ROOT/app-two" '{projects: [

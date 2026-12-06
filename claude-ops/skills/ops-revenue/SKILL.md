@@ -168,6 +168,10 @@ shapes work and `~/` paths are expanded, and prints one entry per baseline file
 found in a registered checkout.
 
 The file is parsed as GitHub Flavored Markdown with the plugin's npm packages.
+For the current checkout, run `"${CLAUDE_PLUGIN_ROOT}/bin/ops-revenue-baseline" <project> <checkout-dir>` even when it is absent from the registry. Use the project key in the baseline filename. Include the returned `file`, `scope` and `net.display` in the revenue and full reports, including when FinOps or AWS is unavailable. For `UNKNOWN`, include `net.reason`.
+
+For numeric results the baseline's `## Reporting scope` table must identify both amounts. Columns are `Metric`, `Project`, `Start (UTC)`, `End (UTC)` and `Currency`. Use one `Revenue` row for the recorded revenue and one `Agent cost` row for the latest cost amount. Dates are YYYY-MM-DD, start inclusive and end exclusive. Record a scope only for measured amounts attributable to that project over that interval, in the stated currency. A snapshot read date does not establish the measurement window.
+
 If a field shows `UNAVAILABLE` with the reason "Markdown parser not installed",
 run `npm ci` in `${CLAUDE_PLUGIN_ROOT}` and read again; do not read the amounts
 from the file by hand.

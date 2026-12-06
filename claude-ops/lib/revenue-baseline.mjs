@@ -35,6 +35,7 @@
  * value in the file unavailable.
  */
 import { readFileSync, realpathSync } from 'node:fs';
+import { basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const NUMBER = /^[0-9]+(\.[0-9]+)?$/;
@@ -191,7 +192,7 @@ function tableUnder({ headings, tables }, title) {
   return { table: under[0] };
 }
 
-export function readBaseline(markdown, parser) {
+export function readBaseline(markdown, parser, project) {
   const text = (cell) => collapse(parser.toString(cell, { includeHtml: false }));
   const column = (table, name) => {
     const header = table.rows[0].children.map((cell) => labelText(cell, parser));
@@ -258,12 +259,43 @@ export function readBaseline(markdown, parser) {
       if (when !== null && validRead(when)) cost.read = when;
     }
   }
-  return finish(revenue, cost);
+  // Scope is declared separately for the revenue amount and the latest cost
+  // reading. A snapshot timestamp alone does not identify a reporting period.
+  const scopeTable = tableUnder(doc, 'Reporting scope');
+  const scope = (metric) => {
+    const table = scopeTable.table;
+    if (!table) return null;
+    const fields = ['Metric', 'Project', 'Start (UTC)', 'End (UTC)', 'Currency'];
+    const indexes = fields.map((field) => column(table, field));
+    if (indexes.includes(-1)) return null;
+    const rows = table.rows.slice(1).filter((row) => value(row.children[indexes[0]]) === metric);
+    if (rows.length !== 1) return null;
+    const [, key, start, end, currency] = indexes.map((index) => value(rows[0].children[index]));
+    if (
+      !project ||
+      key !== project ||
+      !validDate(start) ||
+      !validDate(end) ||
+      start >= end ||
+      !/^[A-Z]{3}$/.test(currency)
+    )
+      return null;
+    return { project, start, end, currency };
+  };
+  const revenueScope = scope('Revenue');
+  const costScope = scope('Agent cost');
+  const matched =
+    revenueScope &&
+    costScope &&
+    revenueScope.start === costScope.start &&
+    revenueScope.end === costScope.end &&
+    revenueScope.currency === costScope.currency;
+  return finish(revenue, cost, matched ? revenueScope : null);
 }
 
 const DISPLAY = { private: 'PRIVATE', unknown: 'UNKNOWN', unavailable: 'UNAVAILABLE' };
 
-function finish(revenue, cost) {
+function finish(revenue, cost, scope = null) {
   const shape = (side) => ({
     status: side.status,
     display: side.status === 'known' ? side.value : DISPLAY[side.status],
@@ -271,7 +303,8 @@ function finish(revenue, cost) {
     reason: side.reason ?? null,
   });
   const result = { revenue: shape(revenue), cost: { ...shape(cost), read: cost.read ?? null } };
-  if (revenue.status === 'known' && cost.status === 'known') {
+  result.scope = scope;
+  if (scope && revenue.status === 'known' && cost.status === 'known') {
     const net = subtractDecimals(revenue.value, cost.value);
     result.net = { status: 'known', display: net, value: net, reason: null };
   } else {
@@ -279,7 +312,9 @@ function finish(revenue, cost) {
       status: 'unknown',
       display: 'UNKNOWN',
       value: null,
-      reason: `revenue ${result.revenue.display}, cost ${result.cost.display}`,
+      reason: [!scope && 'missing or unmatched reporting scope', `revenue ${revenue.status}`, `cost ${cost.status}`]
+        .filter(Boolean)
+        .join('; '),
     };
   }
   return result;
@@ -315,7 +350,8 @@ async function main(file) {
     return unavailableResult('Markdown parser not installed: run npm ci in the plugin directory');
   }
   try {
-    return readBaseline(markdown, parser);
+    const project = /^BASELINE-(.+)\.md$/.exec(basename(file))?.[1];
+    return readBaseline(markdown, parser, project);
   } catch {
     return unavailableResult('baseline file could not be parsed');
   }
