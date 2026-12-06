@@ -51,7 +51,7 @@ so anything not yet on `origin/main` will NOT be in the release.
 
 ## How to run it
 
-Dry-run the release and check the proposed version, repository and effects against the operator's authorization. An existing release mandate covers routine publication within its scope. Preserve independent review on the final revision and the repository's merge gates.
+Public tagging and release are hard to reverse. Dry-run first, preserve Rule 5 and the independent final-head merge gate, then verify the authorization in step 2.
 
 ### 1. Dry-run and show the plan
 
@@ -67,7 +67,7 @@ backward-compatible feature → `--type minor`; breaking change → `--type majo
 
 ### 2. Confirm
 
-If publication is already authorized for this repository and version scope, record the dry-run and proceed. Otherwise use **AskUserQuestion** before applying:
+Apply the **Managed release authorization** check in `ops-rules` to publication of this version and tag. If it does not pass, use **AskUserQuestion** before applying:
 
 ```
 Publish claude-ops <CUR> → <NEW>?  (bumps 3 manifests + CHANGELOG, opens PR, waits for CI, merges to main, tags v<NEW>)

@@ -135,7 +135,7 @@ should now be the published one.
 
 ### 2. Confirm
 
-For an authorized managed rollout, proceed when the installation, version and normal update effects match the mandate. Preserve unrelated local work and any reserved approvals. Otherwise use **AskUserQuestion** before applying:
+Apply the **Managed release authorization** check in `ops-rules` to this installation, version, cache pruning and file rewrites. Preserve unrelated local work. If the check does not pass, use **AskUserQuestion** before applying:
 
 ```
 Upgrade local claude-ops <CUR> → <NEW>?  (prunes N old cache versions, rewrites M files)
