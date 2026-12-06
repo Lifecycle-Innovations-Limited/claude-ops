@@ -1,19 +1,18 @@
 # AGENTS.md
 
-## Cursor Cloud specific instructions
+The repository root is the marketplace. Its plugin lives in `claude-ops/`. Run these commands from the repository root; CI uses Node 20.
 
-claude-ops — a Claude Code plugin ("Business Operating System": skills, agents, hooks, daemons). Not a web app; there is no HTTP dev server. Node 18+ (CI uses 20).
+| Check | Command | Reference time |
+| --- | --- | --- |
+| Install locked dependencies and test tools (ShellCheck, rsync, sqlite3) | `.agents/setup` | 13 s cold package install, 2 s warm |
+| Check restored dependencies | `.agents/resume` | <1 s |
+| Formatting | `npm --prefix claude-ops run lint` | 3 s |
+| Package smoke and secret scan | `npm --prefix claude-ops test` | 2 s |
+| Full CI suites | `CI=true bash claude-ops/tests/run-all.sh` | 5 min 11 s on GitHub CI; orb time varies |
 
-### Layout
-The repo root is a Claude Code *marketplace*; the actual plugin lives one level down at `claude-ops/claude-ops/`. Run npm/test/lint commands from there.
+The optional `amp orb services ensure` viewer serves the checked-in Social Planner sample on loopback; it does not run the collector or require credentials. To load the plugin in Claude Code, run `claude --plugin-dir ./claude-ops`.
 
-### Commands (run from `claude-ops/claude-ops/`)
-| Action | Command |
-|--------|---------|
-| Install | `npm ci` (`node_modules/` is committed intentionally; usually a no-op) |
-| Lint | `npm run lint` (Prettier `--check`) |
-| Test | `npm test` (runs `tests/run-all.sh` + secret-scan; ~25 checks) |
-| Load plugin | from repo root: `claude --plugin-dir ./claude-ops/claude-ops` then `/reload-plugins` |
+**Setup-change PR checklist:** Delete the project snapshot with `amp projects snapshots delete lifecycleinnovationslimited/claude-ops` before evaluating the exact candidate in a fresh builtin orb. Record the setup, check results and eval thread on the PR. A branch-only setup is not active on `main`.
 
 ### Gotchas
 - **Public repo** — no PII/secrets in commits; `npm test` includes a secret scanner that must pass.

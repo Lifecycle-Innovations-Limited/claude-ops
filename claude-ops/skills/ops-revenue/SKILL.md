@@ -156,6 +156,9 @@ cat "${CLAUDE_PLUGIN_ROOT}/scripts/registry.json" 2>/dev/null | jq '[.projects[]
 
 A project checkout may hold `.planning/evidence/BASELINE-<project>.md` with an
 "Agent cost per period" table and a "Not covered" table that has a Revenue row.
+`Not covered` is the legacy heading for the field/value table. The `Revenue`
+cell supplies the amount or its recorded availability status; the heading alone
+does not imply zero revenue.
 `bin/ops-revenue-baseline` reads it and returns revenue, the latest cumulative
 agent cost and `net` (revenue minus cost) as JSON:
 

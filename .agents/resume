@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+# The plugin has no service to reconnect. Check the snapshot's dependencies.
+cd "$(dirname "$0")/.."
+test -x claude-ops/node_modules/.bin/prettier

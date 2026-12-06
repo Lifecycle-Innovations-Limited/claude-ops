@@ -18,7 +18,7 @@
     "mdast-util-gfm-table": "^2.0.1",
     "mdast-util-to-string": "^4.0.0",
     "micromark-extension-gfm-table": "^2.1.2",
-    "playwright": "^1.65.1",
+    "playwright": "^1.65.2",
     "telegram": "^2.26.22"
   },
   "devDependencies": {
