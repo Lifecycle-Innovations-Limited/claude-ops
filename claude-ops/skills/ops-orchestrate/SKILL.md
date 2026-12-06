@@ -247,6 +247,8 @@ Common dependency patterns:
 
 ### 2d. Assign waves
 
+At each dispatch, pass dependency-ready discretionary candidates' checkout paths in existing priority order to `"${CLAUDE_PLUGIN_ROOT}/bin/ops-verdict-ranking"`. Use its order within the ready queue. Defer NO-REVENUE-PATH work while higher-ranked ready work remains. Preserve emergency and explicit owner priorities. Apply the wave rules below to eligible work.
+
 ```
 Wave 0: All tasks with ZERO dependencies → dispatch ALL simultaneously
 Wave 1: Tasks blocked only by wave 0 items → dispatch as each blocker clears

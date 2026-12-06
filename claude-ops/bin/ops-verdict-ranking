@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Rank project checkouts in the supplied tie-break order."""
+
+import json
+import re
+import sys
+from pathlib import Path
+
+
+def read_verdict(path, field, scoped=False):
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeError):
+        return None
+    active = not scoped
+    verdict = None
+    for line in lines:
+        if scoped and re.match(r"^#{1,2}\s", line):
+            active = line.rstrip() in ("## Revenue Model & PMF", "## Verdienmodel & PMF")
+        if active and line.startswith(field):
+            value = line[len(field):].strip()
+            match = re.match(r"(PASS|EVIDENCE-PENDING|NO-REVENUE-PATH|UNKNOWN)(?=\s|$)", value)
+            verdict = match.group(1) if match else None
+    return verdict
+
+
+def candidate(checkout):
+    planning = Path(checkout) / ".planning"
+    verdict = read_verdict(planning / "PROJECT.md", "- Gate verdict:", scoped=True)
+    if verdict is None:
+        verdict = read_verdict(planning / "evidence/LEDGER.md", "- Verdict:")
+    return {"checkout": checkout, "verdict": verdict or "UNKNOWN"}
+
+
+order = {"PASS": 0, "EVIDENCE-PENDING": 1, "UNKNOWN": 1, "NO-REVENUE-PATH": 2}
+print(json.dumps(sorted(map(candidate, sys.argv[1:]), key=lambda item: order[item["verdict"]])))

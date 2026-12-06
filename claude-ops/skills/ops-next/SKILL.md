@@ -118,6 +118,8 @@ done
 
 Apply the priority stack to all pre-gathered data:
 
+For discretionary project work, pass candidate checkout paths in their existing priority order to `"${CLAUDE_PLUGIN_ROOT}/bin/ops-verdict-ranking"`. Use the returned order and show each verdict. NO-REVENUE-PATH comes last. Preserve emergency and explicit owner priorities.
+
 ### Priority 1 — FIRES
 
 Check infra data for: unhealthy ECS tasks, stopped services, failed deployments.
