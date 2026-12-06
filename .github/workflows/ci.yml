@@ -155,9 +155,14 @@ jobs:
         os: [ubuntu-latest]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "20"
       - name: Install test dependencies
         run: |
           sudo apt-get install -y shellcheck 2>/dev/null || true
+          # The revenue baseline tests parse Markdown with the plugin's packages.
+          cd claude-ops && npm ci --ignore-scripts
       - name: Run full test suite
         run: bash claude-ops/tests/run-all.sh
         env:

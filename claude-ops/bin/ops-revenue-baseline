@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+# ops-revenue-baseline — revenue minus agent cost for one project, read from its
+# baseline file `.planning/evidence/BASELINE-<project>.md`.
+#
+# Usage:
+#   ops-revenue-baseline <project> [checkout-dir]   # checkout-dir defaults to .
+#   ops-revenue-baseline --registry                 # every baseline file in registry.json checkouts
+#
+# Output (stdout, JSON, exit 0):
+#   {"project","file",
+#    "revenue":{"status","display","value","reason"},
+#    "cost":   {"status","display","value","read","reason"},
+#    "net":    {"status","display","value","reason"}}
+# --registry prints an array of these, each with an added "alias".
+# `file` is the path inside the checkout.
+#
+# The file is parsed as GitHub Flavored Markdown by lib/revenue-baseline.mjs,
+# which documents the inputs and the four statuses (known, private, unknown,
+# unavailable). A private, UNKNOWN or unavailable input never becomes a number,
+# and net is UNKNOWN unless both sides are known. When node or the parser
+# packages are missing, every value is unavailable and says why.
+#
+# Exit 64 on bad arguments. Requires: bash, jq, node with the plugin's npm
+# dependencies installed (npm ci in the plugin directory).
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+READER="${SCRIPT_DIR}/../lib/revenue-baseline.mjs"
+PROJECT_RE='^[A-Za-z0-9][A-Za-z0-9._-]*$'
+
+usage() {
+  sed -n '2,7p' "$0" | sed 's/^# \{0,1\}//' >&2
+  exit 64
+}
+
+# ── read_baseline <project> <checkout-dir> [alias] → JSON on stdout ───────────
+read_baseline() {
+  local project="$1" rel=".planning/evidence/BASELINE-$1.md" alias="${3:-}" body
+  if ! command -v node >/dev/null 2>&1 || ! body="$(node "$READER" "${2%/}/$rel" 2>/dev/null)" || [ -z "$body" ]; then
+    body="$(jq -n --arg r "node or the baseline reader is not available" \
+      '{status: "unavailable", display: "UNAVAILABLE", value: null, reason: $r} as $u
+       | {revenue: $u, cost: ($u + {read: null}),
+          net: {status: "unknown", display: "UNKNOWN", value: null, reason: "revenue UNAVAILABLE, cost UNAVAILABLE"}}')"
+  fi
+  jq -n --arg project "$project" --arg file "$rel" --arg alias "$alias" --argjson body "$body" \
+    '{project: $project, file: $file} + $body + (if $alias == "" then {} else {alias: $alias} end)'
+}
+
+# ── --registry: every BASELINE-<project>.md in the checkouts registry.json lists ─
+registry_mode() {
+  local count i alias path f name
+  # shellcheck source=../lib/registry-path.sh
+  OPS_PLUGIN_ROOT_FALLBACK="${SCRIPT_DIR}/.." . "${SCRIPT_DIR}/../lib/registry-path.sh"
+  # shellcheck source=../lib/registry-resolve.sh
+  . "${SCRIPT_DIR}/../lib/registry-resolve.sh"
+  if [ ! -f "$REGISTRY" ]; then
+    echo '{"error":"registry.json not found"}'
+    exit 1
+  fi
+  count="$(jq '.projects | length' "$REGISTRY")"
+  for ((i = 0; i < count; i++)); do
+    alias="$(ops_registry_alias "$REGISTRY" "$i")"
+    # A path with a line break is skipped: read line by line it would name
+    # a different directory than the one registered.
+    while IFS= read -r path; do
+      [ -n "$path" ] || continue
+      path="${path/#\~/$HOME}"
+      for f in "${path%/}"/.planning/evidence/BASELINE-*.md; do
+        [ -f "$f" ] || continue
+        name="${f##*/BASELINE-}"; name="${name%.md}"
+        [[ "$name" =~ $PROJECT_RE ]] || continue
+        read_baseline "$name" "$path" "$alias"
+      done
+    done < <(ops_registry_paths "$REGISTRY" "$i" |
+      jq -r '.[]? | select(type == "string" and (test("[\\n\\r]") | not))' 2>/dev/null)
+  done | jq -s '.'
+}
+
+[ "$#" -ge 1 ] && [ "$#" -le 2 ] || usage
+case "$1" in
+  -h | --help) usage ;;
+  --registry)
+    [ "$#" -eq 1 ] || usage
+    registry_mode
+    exit 0
+    ;;
+esac
+
+if ! [[ "$1" =~ $PROJECT_RE ]]; then
+  echo "ops-revenue-baseline: invalid project name" >&2
+  exit 64
+fi
+read_baseline "$1" "${2:-.}"
