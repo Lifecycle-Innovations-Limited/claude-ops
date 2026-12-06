@@ -231,6 +231,8 @@ done
 
 ## Your task
 
+Before listing discretionary project actions, pass their checkout paths in briefing order to `"${CLAUDE_PLUGIN_ROOT}/bin/ops-verdict-ranking"`. Present the returned order and verdicts, with NO-REVENUE-PATH last. Preserve emergency and explicit owner priorities.
+
 Analyze ALL the pre-gathered data above and present it as a morning briefing. Follow the ops-briefing output style.
 
 **Format:**
