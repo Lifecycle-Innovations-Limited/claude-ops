@@ -167,5 +167,14 @@ else
   fail "hook returned non-zero — that would surface on every Skill call"
 fi
 
+for skill in ops-update ops-release; do
+  confirm=$(sed -n '/^### 2\. Confirm$/,/^### 3\. Apply$/p' "$ROOT/skills/$skill/SKILL.md")
+  if [[ "$confirm" == *'Managed release authorization'* && "$confirm" == *'AskUserQuestion'* ]]; then
+    pass "$skill routes prior consent through the shared check and retains interactive confirmation"
+  else
+    fail "$skill lacks a scoped confirmation path before apply"
+  fi
+done
+
 echo "test-skill-update-gate.sh: $PASS passed, $FAIL failed"
 [ "$FAIL" -eq 0 ]

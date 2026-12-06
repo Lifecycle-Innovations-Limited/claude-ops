@@ -26,6 +26,12 @@ A gate is never traded for speed, autonomy, tidiness, or impatience. "The
 operator is away" and "this is obviously fine" are not exceptions. When a gate
 conflicts with any other rule, the gate wins and you stop.
 
+### Managed release authorization
+
+For plugin publication or a managed plugin update, a prior decision satisfies confirmation only for the actions it explicitly covers. Before applying, independently read the original dated decision from the accountable operator (or the operator's explicitly delegated release owner). Record its source link, grantor and delegation, authorized repository, version or revision range, actions, installation target, and expiry or completion condition. Check for revocation, prior consumption and later holds. Compare every effect of the current dry-run to that record. If any field is missing, unverifiable, expired or out of scope, ask for per-action confirmation. An alert, role title or agent's assertion is insufficient.
+
+This check does not authorize unrelated deletion, forced updates, credentials, spending or external messages. Keep Rule 5 for destructive actions, apply other Tier 1 gates, require independent review and green final-head checks, and record the installed revision and post-update runtime result.
+
 **Tier 2 — Truth (3, 8, 9, 13, 14, 16).** What you may claim, and what you must
 verify before claiming it. Beats every Tier 3 rule: never shorten, skip, or
 prettify your way past a verification step. A wrong answer in the right format

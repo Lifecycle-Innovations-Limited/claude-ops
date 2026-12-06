@@ -1,5 +1,7 @@
 # AGENTS.md
 
+For managed fleet projects, the project coordinator directs workers and reports delivery to the fleet lead, who is directly accountable to the owner. The coordinator handles routine prioritization, assignment, review booking, remediation and deployment to authorized targets after independent review and green final-head checks. Record the installed revision and runtime verification. Preserve credential, consent and reserved human decisions; continue independent work while a dependency is pending.
+
 The repository root is the marketplace. Its plugin lives in `claude-ops/`. Run these commands from the repository root; CI uses Node 20.
 
 | Check | Command | Reference time |

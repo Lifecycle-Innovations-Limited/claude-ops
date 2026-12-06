@@ -51,9 +51,7 @@ so anything not yet on `origin/main` will NOT be in the release.
 
 ## How to run it
 
-Steps 3–5 are outward-facing + hard to reverse (open PR → **CI-gated squash-merge to
-`main`** → push a public `vX.Y.Z` tag), so **always dry-run first, show the plan,
-confirm, then apply** (Rule 5).
+Public tagging and release are hard to reverse. Dry-run first, preserve Rule 5 and the independent final-head merge gate, then verify the authorization in step 2.
 
 ### 1. Dry-run and show the plan
 
@@ -69,7 +67,7 @@ backward-compatible feature → `--type minor`; breaking change → `--type majo
 
 ### 2. Confirm
 
-Use **AskUserQuestion** before applying:
+Apply the **Managed release authorization** check in `ops-rules` to publication of this version and tag. If it does not pass, use **AskUserQuestion** before applying:
 
 ```
 Publish claude-ops <CUR> → <NEW>?  (bumps 3 manifests + CHANGELOG, opens PR, waits for CI, merges to main, tags v<NEW>)
